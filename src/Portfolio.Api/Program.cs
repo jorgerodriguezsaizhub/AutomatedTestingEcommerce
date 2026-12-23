@@ -1,0 +1,34 @@
+using Portfolio.Api.Hubs;
+using Portfolio.Api.Services;
+
+var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddSignalR();
+builder.Services.AddSingleton<TestRunnerService>();
+
+var app = builder.Build();
+app.UseStaticFiles();
+app.MapHub<TestRunnerHub>("/hubs/test-runner");
+
+app.MapGet("/api/runner/status", (TestRunnerService runner) =>
+{
+    return Results.Ok(new { isRunning = runner.IsRunning });
+});
+
+app.MapPost("/api/runner/{suite}", (string suite, TestRunnerService runner) =>
+{
+    var response = runner.TryStartSuite(suite);
+
+    switch (response)
+    {
+        case StartSuiteResult.Started:
+            return Results.Accepted("/api/runner/status", new { message = "Starting Test execution" });
+        case StartSuiteResult.AlreadyRunning:
+            return Results.Conflict(new { message = "Already running execution" });
+        case StartSuiteResult.InvalidSuite:
+            return Results.BadRequest(new { message = "Trying to execute invalid suite" });
+        default:
+            return Results.StatusCode(500);
+    }
+});
+
+app.Run();
