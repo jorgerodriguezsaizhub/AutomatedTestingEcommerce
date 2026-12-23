@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>Debug Console</title>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.7/signalr.min.js"></script>
+    </head>
+
+    <body>
+        <button id="smoke-test-button">Smoke Test</button>
+        <span id="current-status-span">Idle</span>
+        <pre id="debug-console"></pre>
+
+        <script>
+            const debugConsole = document.getElementById("debug-console");
+            const currentStatusSpan = document.getElementById("current-status-span");
+            const smokeTestButton = document.getElementById("smoke-test-button");
+
+            const connection = new signalR.HubConnectionBuilder().withUrl("/hubs/test-runner").build();
+            connection.on("ReceiveLog", (line) =>{
+                debugConsole.textContent += line +"\n";
+            });
+            connection.on("ReceiveStatus", (status) =>{
+                currentStatusSpan.textContent = status;
+            })
+            connection.start();
+
+            smokeTestButton.addEventListener("click", async () =>{
+                debugConsole.textContent = "";
+                const res = await fetch("/api/runner/smoke", {method: "POST"});
+                debugConsole.textContent += res.status +"\n";
+            })
+        </script>
+    </body>
+</html>
