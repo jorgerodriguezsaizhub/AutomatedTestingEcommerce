@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Ecommerce.Api/Ecommerce.Api.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Ecommerce.Tests/Ecommerce.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tests/E2ETests/">
+    <Project Path="tests/E2ETests/E2E-csharp/E2E-csharp.csproj" />
+  </Folder>
+</Solution>

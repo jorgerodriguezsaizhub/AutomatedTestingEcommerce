@@ -1,0 +1,95 @@
+<!DOCTYPE html> <html>
+    <head>
+        <meta charset="UTF-8">
+        <title>Checkout</title>
+        <link rel="stylesheet" href="styles.css">
+    </head>
+
+    <body>
+        <section class="card-container">
+            <h2>Checkout</h2>
+            <div id="product-list" data-testid="product-list"></div>
+            <p id="total-price" data-testid="total-price">Total: </p>
+            <button id="checkout-button" data-testid="checkout-button">Checkout</button>
+            <p id="checkout-message" data-testid="checkout-message"></p>
+            <p id="shipping-address" data-testid="shipping-address">Select your address:<br> Fake street 123</p>
+            <p id="payment" data-testid="payment">Select payment method:<br>PayALot<br>Card<br>Monopoly Money</p>
+            <button id="clear-cart" data-testid="clear-cart">Clear Cart</button>
+            <button id="back-to-catalogue" data-testid="back-to-catalogue">Back to Catalogue</button>
+        </section>
+
+        <script>
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+            let total = 0;
+            const checkoutButton = document.getElementById("checkout-button");
+            const productList = document.getElementById("product-list");
+            const totalPrice = document.getElementById("total-price");
+
+            async function removeOne(productId){
+                const itemToRemove = cart.find(item => item.productId === productId);
+                if(itemToRemove.amount >1){
+                    itemToRemove.amount-=1;
+                }
+                else{
+                    cart = cart.filter(item => item.productId !== productId);
+                }
+                localStorage.setItem("cart", JSON.stringify(cart));
+                loadProducts();
+            }
+
+            async function loadProducts() { 
+                productList.innerHTML = "";
+                total = 0;
+                totalPrice.textContent = "Total: ";
+
+                for(const product of cart){
+                    productList.innerHTML += `<div class="product-card" data-testid="product-card">
+                        <h3>${product.productName}</h3>
+                        <img src="${product.productImg}" alt="${product.productName}">
+                        <p>Price: ${product.productPrice}€<hr>
+                            Amount: ${product.amount}<hr></p>
+                        <button data-testid="remove-item-button" onclick="removeOne(${product.productId})">-1</button>
+                            </div>`
+                    total += product.productPrice * product.amount;
+                }
+
+                totalPrice.innerText += total + "€";
+            }
+
+            checkoutButton.addEventListener("click", async() => {
+                const response = await fetch("/api/checkout", {
+                    method: "POST",
+                    headers: {"Content-type": "application/json"},
+                    body: JSON.stringify({items: cart})
+                });
+                const checkoutMessage = document.getElementById("checkout-message");
+                if(response.ok){
+                    cart = [];
+                    localStorage.removeItem("cart");
+                    window.location.href = "/success.html";
+                }
+                else{
+                    checkoutMessage.textContent = "Checkout Failed";
+                }
+            })
+
+            const backToCatalogue = document.getElementById("back-to-catalogue");
+            backToCatalogue.addEventListener("click", async()=>{
+                window.location.href ="/catalogue.html";
+            })
+
+            const clearCart = document.getElementById("clear-cart");
+            clearCart.addEventListener("click", async()=>{
+                cart=[];
+                localStorage.removeItem("cart");
+                total = 0;
+                totalPrice.innerHTML = "Total: ";
+                loadProducts();
+            })
+
+            loadProducts();
+        </script>
+        
+    </body>
+
+</html>

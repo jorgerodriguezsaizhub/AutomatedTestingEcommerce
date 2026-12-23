@@ -1,0 +1,21 @@
+<!DOCTYPE html><html>
+    <head>
+        <meta charset="UTF-8">
+        <title>Payment Succeeded</title>
+        <link rel="stylesheet" href="styles.css">
+    </head>
+
+    <body>
+        <section class="card-container">
+            <p id="success-message" data-testid="success-message">Payment Succeeded!</p>
+            <button id="back-to-catalogue" data-testid="back-to-catalogue">Back to Catalogue</button>
+        </section>
+
+        <script>
+            const backToCatalogue = document.getElementById("back-to-catalogue");
+            backToCatalogue.addEventListener("click", ()=>{
+                window.location.href = "/catalogue.html";
+            })
+        </script>
+    </body>
+</html>

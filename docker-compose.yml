@@ -1,0 +1,37 @@
+services:
+  ecommerce:
+    build:
+      context: ./src/Ecommerce.Api
+      dockerfile: Dockerfile
+    container_name: ecommerce
+    restart: unless-stopped
+    expose:
+      - "8080"
+    networks:
+      - qa-internal-net
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: cloudflared
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      - TUNNEL_TOKEN=${CLOUDFLARE_TUNNEL_TOKEN}
+    networks:
+      - tunnel-exit-net
+      - qa-internal-net
+  k6:
+    image: grafana/k6
+    profiles: ["tests"]
+    user: "1000:1000"
+    environment:
+      - BASE_URL=http://ecommerce:8080
+    volumes:
+      - ./tests/Performance:/scripts
+    networks:
+      - qa-internal-net
+networks:
+  qa-internal-net:
+    driver: bridge
+    internal: true
+  tunnel-exit-net:
+    driver: bridge

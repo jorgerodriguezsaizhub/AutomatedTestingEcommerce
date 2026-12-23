@@ -1,0 +1,11 @@
+.env
+
+bin/
+obj/
+.vs/
+
+node_modules/
+playwright-report/
+test-results/
+blob-report/
+tests/Performance/*-summary.json

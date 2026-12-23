@@ -1,0 +1,44 @@
+<!DOCTYPE html> <html>  
+    <head><meta charset="UTF-8">
+    <title>Login Page</title>
+    <link rel="stylesheet" href="styles.css">
+    </head>
+    <body>
+        <section class="card-container">
+            <h2>Login</h2>
+            <form id="login-form" class="login-form" data-testid="login-form">
+                <input type="text" placeholder="User" id="username-input" data-testid="username-input">
+                <input type="password" placeholder="Password" id="password-input" data-testid="password-input">
+                <button type="submit" id="login-button" data-testid="login-button">Login</button>
+            </form>
+            <p id="login-welcome">Welcome to my Fake Ecommerce for testing purposes! <br><br>
+                These are the correct credentials to log in:<br>
+                Username: admin <br>
+                Password: 1234<br><br></p>
+            <p id="login-message" data-testid="login-message"></p>
+        </section>
+
+        
+        <script>            
+            const loginForm = document.getElementById("login-form");
+            const loginText = document.getElementById("login-message");
+            loginForm.addEventListener("submit", async(event) =>{
+                event.preventDefault();
+                const usernameInput = document.getElementById("username-input");
+                const passwordInput = document.getElementById("password-input");
+                const response = await fetch("/api/login", {
+                    method: "POST",
+                    headers: {"Content-Type": "application/json"},
+                    body: JSON.stringify({ userName: usernameInput.value, password: passwordInput.value})
+                });
+                if(response.ok){
+                    loginText.textContent = "Logged in!"
+                    window.location.href = "/catalogue.html"
+                }
+                else{
+                    loginText.textContent = "Incorrect Credentials :(";
+                }
+            });
+        </script>
+    </body>
+</html>
