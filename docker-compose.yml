@@ -9,6 +9,19 @@ services:
       - "8080"
     networks:
       - qa-internal-net
+  portfolio-api:
+    build:
+      context: ./src/Portfolio.Api
+      dockerfile: Dockerfile
+    container_name: portfolio
+    restart: unless-stopped
+    expose:
+      - "8080"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /mnt/storage-data/portfolio-qa:/mnt/storage-data/portfolio-qa
+    networks:
+      - qa-internal-net
   cloudflared:
     image: cloudflare/cloudflared:latest
     container_name: cloudflared
