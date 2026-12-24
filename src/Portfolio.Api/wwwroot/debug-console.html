@@ -8,6 +8,9 @@
 
     <body>
         <button id="smoke-test-button">Smoke Test</button>
+        <button id="unit-test-button">Unit Test</button>
+        <button id="e2e-ts-test-button">E2E TS Test</button>
+        <button id="e2e-cs-test-button">E2E CS Test</button>
         <span id="current-status-span">Idle</span>
         <pre id="debug-console"></pre>
 
@@ -15,6 +18,9 @@
             const debugConsole = document.getElementById("debug-console");
             const currentStatusSpan = document.getElementById("current-status-span");
             const smokeTestButton = document.getElementById("smoke-test-button");
+            const unitTestButton = document.getElementById("unit-test-button");
+            const e2eTsTestButton = document.getElementById("e2e-ts-test-button");
+            const e2eCsTestButton = document.getElementById("e2e-cs-test-button");
 
             const connection = new signalR.HubConnectionBuilder().withUrl("/hubs/test-runner").build();
             connection.on("ReceiveLog", (line) =>{
@@ -22,14 +28,29 @@
             });
             connection.on("ReceiveStatus", (status) =>{
                 currentStatusSpan.textContent = status;
+
+                if (status === "Running") {
+                    debugConsole.textContent = "";
+                }
             })
             connection.start();
 
             smokeTestButton.addEventListener("click", async () =>{
-                debugConsole.textContent = "";
                 const res = await fetch("/api/runner/smoke", {method: "POST"});
                 debugConsole.textContent += res.status +"\n";
-            })
+            });
+            unitTestButton.addEventListener("click", async () =>{
+                const res = await fetch("/api/runner/unit-tests", {method: "POST"});
+                debugConsole.textContent += res.status +"\n";
+            });
+            e2eTsTestButton.addEventListener("click", async () =>{
+                const res = await fetch("/api/runner/e2e-ts", {method: "POST"});
+                debugConsole.textContent += res.status +"\n";
+            });
+            e2eCsTestButton.addEventListener("click", async () =>{
+                const res = await fetch("/api/runner/e2e-cs", {method: "POST"});
+                debugConsole.textContent += res.status +"\n";
+            });
         </script>
     </body>
 </html>
