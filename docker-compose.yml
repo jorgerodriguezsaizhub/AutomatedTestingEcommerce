@@ -9,6 +9,19 @@ services:
       - "8080"
     networks:
       - qa-internal-net
+  portfolio-api:
+    build:
+      context: ./src/Portfolio.Api
+      dockerfile: Dockerfile
+    container_name: portfolio
+    restart: unless-stopped
+    expose:
+      - "8080"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /mnt/storage-data/portfolio-qa:/mnt/storage-data/portfolio-qa
+    networks:
+      - qa-internal-net
   cloudflared:
     image: cloudflare/cloudflared:latest
     container_name: cloudflared
@@ -19,6 +32,46 @@ services:
     networks:
       - tunnel-exit-net
       - qa-internal-net
+  unit-tests:
+    image: mcr.microsoft.com/dotnet/sdk:10.0
+    profiles: ["tests"]
+    user: "1000:1000"
+    volumes:
+      - ./src:/workspace/src
+      - ./tests:/workspace/tests
+    working_dir: "/workspace"
+    environment:
+      - DOTNET_CLI_HOME=/tmp
+    command: "dotnet test tests/Ecommerce.Tests/Ecommerce.Tests.csproj"
+  e2e-ts:
+    image: mcr.microsoft.com/playwright:v1.66.0-noble
+    profiles: ["tests"]
+    user: "1000:1000"
+    shm_size: "1gb"
+    volumes:
+      - ./tests/E2ETests/E2E-ts:/e2e-ts
+    working_dir: /e2e-ts
+    environment:
+      - BASE_URL=http://ecommerce:8080
+      - HOME=/tmp
+    networks:
+      - qa-internal-net
+  e2e-cs:
+    image: mcr.microsoft.com/playwright/dotnet:v1.66.1-noble
+    profiles: ["tests"]
+    user: "1000:1000"
+    shm_size: "1gb"
+    volumes:
+      - ./tests/E2ETests/E2E-csharp:/e2e-cs
+      - /home/jorge/.nuget/packages:/home/jorge/.nuget/packages
+    working_dir: /e2e-cs
+    environment:
+      - BASE_URL=http://ecommerce:8080
+      - NUGET_PACKAGES=/home/jorge/.nuget/packages
+      - DOTNET_CLI_HOME=/tmp
+    command: "dotnet test --no-restore"
+    networks:
+      - qa-internal-net
   k6:
     image: grafana/k6
     profiles: ["tests"]
@@ -26,7 +79,7 @@ services:
     environment:
       - BASE_URL=http://ecommerce:8080
     volumes:
-      - ./tests/Performance:/scripts
+      - ./tests/Performance:/k6-tests
     networks:
       - qa-internal-net
 networks:

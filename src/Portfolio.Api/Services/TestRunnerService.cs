@@ -27,8 +27,11 @@ public class TestRunnerService
     {
         string? arguments = suite switch
         {
-            "smoke" => "compose run --rm k6 run --summary-export=/scripts/smoke-summary.json /scripts/smoke-test.js",
-            "spike" => "compose run --rm k6 run --summary-export=/scripts/spike-summary.json /scripts/spike-test.js",
+            "unit-tests" => "compose run --rm unit-tests",
+            "e2e-ts" => "compose run --rm e2e-ts npx playwright test",
+            "e2e-cs" => "compose run --rm e2e-cs",
+            "smoke" => "compose run --rm k6 run --summary-export=/k6-tests/smoke-summary.json /k6-tests/smoke-test.js",
+            "spike" => "compose run --rm k6 run --summary-export=/k6-tests/spike-summary.json /k6-tests/spike-test.js",
             _ => null
         };
 
