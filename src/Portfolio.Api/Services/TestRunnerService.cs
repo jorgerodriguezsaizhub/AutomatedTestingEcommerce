@@ -69,7 +69,7 @@ public class TestRunnerService
             if (hasBug)
             {
                 await SetChaosModeAsync(injectedBug);
-                await _hubContext.Clients.All.SendAsync("ReceiveLog", $"[Chaos] Injecting Bug: {injectedBug}");
+                await _hubContext.Clients.All.SendAsync("ReceiveLog", $"Injecting Bug: {injectedBug}");
             }
 
             var startInfo = new ProcessStartInfo
@@ -104,7 +104,7 @@ public class TestRunnerService
                 try
                 {
                     await SetChaosModeAsync("none");
-                    await _hubContext.Clients.All.SendAsync("Receivelog", "Store restored to healthy state");
+                    await _hubContext.Clients.All.SendAsync("ReceiveLog", "Store restored to healthy state");
                 }
                 catch(Exception ex)
                 {
