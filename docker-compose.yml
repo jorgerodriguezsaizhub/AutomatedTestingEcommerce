@@ -5,6 +5,8 @@ services:
       dockerfile: Dockerfile
     container_name: ecommerce
     restart: unless-stopped
+    environment:
+      - CHAOS_SECRET_KEY=${CHAOS_SECRET_KEY}
     expose:
       - "8080"
     networks:
@@ -15,6 +17,8 @@ services:
       dockerfile: Dockerfile
     container_name: portfolio
     restart: unless-stopped
+    environment:
+      - CHAOS_SECRET_KEY=${CHAOS_SECRET_KEY}
     expose:
       - "8080"
     volumes:
