@@ -4,6 +4,7 @@ using Portfolio.Api.Services;
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddSignalR();
 builder.Services.AddSingleton<TestRunnerService>();
+builder.Services.AddHttpClient();
 
 var app = builder.Build();
 app.UseStaticFiles();
@@ -14,9 +15,9 @@ app.MapGet("/api/runner/status", (TestRunnerService runner) =>
     return Results.Ok(new { isRunning = runner.IsRunning });
 });
 
-app.MapPost("/api/runner/{suite}", (string suite, TestRunnerService runner) =>
+app.MapPost("/api/runner/{suite}", (string suite, string? injectedBug, TestRunnerService runner) =>
 {
-    var response = runner.TryStartSuite(suite);
+    var response = runner.TryStartSuite(suite, injectedBug);
 
     switch (response)
     {
@@ -26,6 +27,8 @@ app.MapPost("/api/runner/{suite}", (string suite, TestRunnerService runner) =>
             return Results.Conflict(new { message = "Already running execution" });
         case StartSuiteResult.InvalidSuite:
             return Results.BadRequest(new { message = "Trying to execute invalid suite" });
+        case StartSuiteResult.InvalidBug:
+            return Results.BadRequest(new { message = "Trying to inject invalid bug" });
         default:
             return Results.StatusCode(500);
     }
