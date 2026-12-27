@@ -5,6 +5,7 @@
         <title>Portfolio - Jorge Rodriguez</title>
         <link rel="stylesheet" href="/css/styles.css">
         <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.7/signalr.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.52.2/min/vs/loader.min.js"></script>
     </head>
    
@@ -67,7 +68,32 @@
             </div>
         </section>
         <section id="test-results" class="page-section">
-
+            <div id="e2e-ts-report">
+                <a href="/reports/e2e-ts/index.html" target="_blank" rel="noopener noreferrer">Open Playwright Report</a>
+            </div>
+            <div id="k6-reports">
+                <button class="k6-btn active" data-k6="smoke">Smoke Test Results</button>
+                <button class="k6-btn" data-k6="spike">Spike Test Results</button>
+                <button id="reload-btn">Reload</button>
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <h3>Total Requests</h3>
+                        <span id="kpi-requests"></span>
+                    </div>
+                    <div class="kpi-card">
+                        <h3>Error Rate %</h3>
+                        <span id="kpi-errors"></span>
+                    </div>
+                    <div class="kpi-card">
+                        <h3>P95 Latency</h3>
+                        <span id="kpi-latency"></span>
+                    </div>
+                </div>
+                <p id="k6-message"></p>
+                <div class="chart-container">
+                    <canvas id="k6-chart"></canvas>
+                </div>
+            </div>
         </section>
         <section id="cv-and-contact" class="page-section">
 
@@ -76,5 +102,6 @@
         <script src="/js/navigation.js"></script>
         <script src="/js/code-viewer.js"></script>
         <script src="/js/test-runner.js"></script>
+        <script src="/js/results.js?v=2"></script>
     </body>
 </html>
