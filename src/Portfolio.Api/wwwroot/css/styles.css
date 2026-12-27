@@ -1,0 +1,45 @@
+body{
+    background-color: #0d1117;
+    color: #e6edf3;
+}
+
+header{
+    background-color: #161b22;
+    color: #e6edf3;
+    border-bottom: 1px solid #30363d;
+}
+
+.page-section{
+    display: none;
+}
+
+.page-section.active{
+    display: block;
+}
+
+.nav-btn, .flow-btn, .lang-btn{
+    background-color: #21262d;
+    color: #c9d1d9;
+    border-color: #30363d;
+}
+
+.nav-btn.active, .flow-btn.active, .lang-btn.active{
+    background-color: #2f81f7;
+    color: #ffffff;
+    border-color: #58a6ff;
+}
+
+.nav-btn:hover, .flow-btn:hover, .lang-btn:hover{
+    background-color:#30363d;
+    color: #ffffff;
+    border-color: #8b949e;
+}
+
+#navigation-bar{
+    display: flex;
+    gap: 10px;
+}
+
+#monaco-container{
+    height: 500px;
+}

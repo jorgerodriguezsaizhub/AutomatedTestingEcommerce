@@ -4,9 +4,11 @@ using Portfolio.Api.Services;
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddSignalR();
 builder.Services.AddSingleton<TestRunnerService>();
+builder.Services.AddSingleton<CodeViewerService>();
 builder.Services.AddHttpClient();
 
 var app = builder.Build();
+app.UseDefaultFiles();
 app.UseStaticFiles();
 app.MapHub<TestRunnerHub>("/hubs/test-runner");
 
@@ -31,6 +33,19 @@ app.MapPost("/api/runner/{suite}", (string suite, string? injectedBug, TestRunne
             return Results.BadRequest(new { message = "Trying to inject invalid bug" });
         default:
             return Results.StatusCode(500);
+    }
+});
+
+app.MapGet("/api/code/{flow}/{lang}", async (string flow, string lang, CodeViewerService codeViewerService) =>
+{
+    var result = await codeViewerService.GetCodeAsync(flow, lang);
+    if (result == null)
+    {
+        return Results.NotFound(new { message = "Code file not found" });
+    }
+    else
+    {
+        return Results.Ok(new { flow, lang, fileName = result.Value.FileName, code = result.Value.Code });
     }
 });
 

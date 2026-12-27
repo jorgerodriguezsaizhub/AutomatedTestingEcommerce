@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>Portfolio - Jorge Rodriguez</title>
+        <link rel="stylesheet" href="/css/styles.css">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.52.2/min/vs/loader.min.js"></script>
+    </head>
+   
+    <body>
+        <header>
+            <span>Portfolio - Jorge Rodríguez</span><hr>
+            <div id="navigation-bar">
+                <button class="nav-btn active" data-target="home">Home</button>
+                <button class="nav-btn" data-target="how-it-works">How It Works</button>
+                <button class="nav-btn" data-target="launch-tests">Launch Tests</button>
+                <button class="nav-btn" data-target="test-results">Test Results</button>
+                <button class="nav-btn" data-target="cv-and-contact">CV and Contact</button>
+                <a href="https://fakeshop.jorlon.es" target="_blank" rel="noopener noreferrer">Fake Shop</a>
+            </div>
+        </header>
+
+        <section id="home" class="page-section active">
+
+        </section>
+        <section id="how-it-works" class="page-section">
+            <div id="test-buttons">
+                <button class="flow-btn active" data-flow="login">Login Tests</button>
+                <button class="flow-btn" data-flow="search">Search Tests</button>
+                <button class="flow-btn" data-flow="catalogue">Catalogue Tests</button>
+                <button class="flow-btn" data-flow="checkout">Checkout Tests</button>
+            </div>
+            <div id="language-buttons">
+                <button class="lang-btn active" data-lang="ts">Typescript</button>
+                <button class="lang-btn" data-lang="cs">C#</button>
+            </div>
+            <span id="filename"></span>
+            <div id="monaco-container"></div>
+        </section>
+        <section id="launch-tests" class="page-section">
+
+        </section>
+        <section id="test-results" class="page-section">
+
+        </section>
+        <section id="cv-and-contact" class="page-section">
+
+        </section>
+
+        <script src="/js/navigation.js"></script>
+        <script src="/js/code-viewer.js"></script>
+
+    </body>
+</html>

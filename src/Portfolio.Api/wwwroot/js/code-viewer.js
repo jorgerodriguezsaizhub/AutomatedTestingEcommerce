@@ -1,0 +1,49 @@
+let editor = null;
+let currentFlow = "login";
+let currentLang = "ts";
+
+require.config({ paths: { vs: "https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.52.2/min/vs" } });
+require(["vs/editor/editor.main"], () => {
+    editor = monaco.editor.create(document.getElementById("monaco-container"), {
+        value: "// Loading...",
+        language: "typescript",
+        theme: "vs-dark",
+        readOnly: true,
+        automaticLayout: true
+    });
+    loadCode();
+});
+
+async function loadCode() {
+    if (editor == null) return;
+
+    const response = await fetch(`/api/code/${currentFlow}/${currentLang}`);
+    const data = await response.json();
+    document.getElementById("filename").textContent = data.fileName;
+
+    const monacoLang = currentLang === "ts" ? "typescript" : "csharp";
+    editor.setValue(data.code);
+    monaco.editor.setModelLanguage(editor.getModel(), monacoLang);
+}
+
+document.querySelectorAll(".flow-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+        currentFlow = btn.dataset.flow;
+        document.querySelectorAll(".flow-btn").forEach(b => {
+            b.classList.toggle("active", b.dataset.flow === currentFlow);
+        })
+
+        loadCode();
+    })
+});
+
+document.querySelectorAll(".lang-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+        currentLang = btn.dataset.lang;
+        document.querySelectorAll(".lang-btn").forEach(b => {
+            b.classList.toggle("active", b.dataset.lang === currentLang);
+        })
+
+        loadCode();
+    })
+});
