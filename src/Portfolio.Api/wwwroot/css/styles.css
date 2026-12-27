@@ -17,22 +17,84 @@ header{
     display: block;
 }
 
-.nav-btn, .flow-btn, .lang-btn{
+.nav-btn, .flow-btn, .lang-btn, .suite-btn, .k6-btn, #reload-btn, #last-report-button{
     background-color: #21262d;
     color: #c9d1d9;
     border-color: #30363d;
 }
 
-.nav-btn.active, .flow-btn.active, .lang-btn.active{
+.nav-btn.active, .flow-btn.active, .lang-btn.active, .suite-btn.active, .k6-btn.active, #reload-btn.active, #last-report-button.active{
     background-color: #2f81f7;
     color: #ffffff;
     border-color: #58a6ff;
 }
 
-.nav-btn:hover, .flow-btn:hover, .lang-btn:hover{
+.nav-btn:hover, .flow-btn:hover, .lang-btn:hover, .suite-btn:hover, .k6-btn:hover, #reload-btn:hover, #last-report-button:hover{
     background-color:#30363d;
     color: #ffffff;
     border-color: #8b949e;
+}
+
+.suite-btn:disabled, #bug-select:disabled{
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.runner-layout{
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 20px;
+}
+
+.runner-sidebar{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.status-idle{
+    color: white;
+}
+
+.status-running{
+    color: #d29922;
+}
+
+.status-passed{
+    color: #3fb950;
+}
+
+.status-failed{
+    color: #f85149;
+}
+
+.runner-main-top{
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.progress-fill{
+    width: 35%;
+    height: 100%;
+    border-radius: 4px;
+    background-color: #d29922;
+}
+
+.kpi-grid{
+    display: grid; 
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.kpi-card{
+    background-color: #161b22;
+    border: 1px solid #30363d;
+    padding: 15px;
+}
+
+.chart-container{
+    max-width: 700px;
 }
 
 #navigation-bar{
@@ -42,4 +104,33 @@ header{
 
 #monaco-container{
     height: 500px;
+}
+
+#live-console{
+    background-color: #010409;
+    font-family: monospace;
+    height: 500px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+}
+
+#progress-bar{
+    flex: 1;
+    height: 8px;
+    background-color: #21262d;
+    border-radius: 4px;
+    overflow: hidden;
+    opacity: 0;
+}
+#progress-bar.active{
+    opacity: 1;
+}
+
+#progress-bar.active .progress-fill{
+    animation: loading-slide 1.2s linear infinite;
+}
+
+@keyframes loading-slide {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(300%); }
 }

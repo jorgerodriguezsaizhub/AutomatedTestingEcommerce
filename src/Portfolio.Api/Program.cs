@@ -1,15 +1,26 @@
 using Portfolio.Api.Hubs;
 using Portfolio.Api.Services;
+using Microsoft.Extensions.FileProviders;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddSignalR();
 builder.Services.AddSingleton<TestRunnerService>();
 builder.Services.AddSingleton<CodeViewerService>();
+builder.Services.AddSingleton<TestReportService>();
 builder.Services.AddHttpClient();
+
+var playwrightReportPath = "/mnt/storage-data/portfolio-qa/tests/E2ETests/E2E-ts/playwright-report";
+Directory.CreateDirectory(playwrightReportPath);
 
 var app = builder.Build();
 app.UseDefaultFiles();
 app.UseStaticFiles();
+app.UseStaticFiles(new StaticFileOptions
+{
+    FileProvider = new PhysicalFileProvider(playwrightReportPath),
+    RequestPath = "/reports/e2e-ts"
+});
+
 app.MapHub<TestRunnerHub>("/hubs/test-runner");
 
 app.MapGet("/api/runner/status", (TestRunnerService runner) =>
@@ -46,6 +57,20 @@ app.MapGet("/api/code/{flow}/{lang}", async (string flow, string lang, CodeViewe
     else
     {
         return Results.Ok(new { flow, lang, fileName = result.Value.FileName, code = result.Value.Code });
+    }
+});
+
+app.MapGet("/api/results/k6/{testType}", async (string testType, TestReportService testReportService) =>
+{
+    var result = await testReportService.GetReportAsync(testType);
+
+    if (result == null)
+    {
+        return Results.NotFound(new { message = "Report file not found" });
+    }
+    else
+    {
+        return Results.Content(result.Value.Report, "application/json");
     }
 });
 
