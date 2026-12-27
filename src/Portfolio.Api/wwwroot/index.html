@@ -4,6 +4,7 @@
         <meta charset="UTF-8">
         <title>Portfolio - Jorge Rodriguez</title>
         <link rel="stylesheet" href="/css/styles.css">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.7/signalr.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.52.2/min/vs/loader.min.js"></script>
     </head>
    
@@ -38,7 +39,32 @@
             <div id="monaco-container"></div>
         </section>
         <section id="launch-tests" class="page-section">
-
+            <div class="runner-layout">
+                <aside class="runner-sidebar">
+                    <h2>Bug Injector</h2>
+                    <select id="bug-select">
+                        <option value="none">None</option>
+                        <option value="checkout-500">Checkout 500</option>
+                        <option value="slow-products">Slow loading Products</option>
+                        <option value="empty-products">Empty Products</option>
+                    </select>
+                <button id="unit-test-button" class="suite-btn" data-suite="unit-tests">Unit & Integration Test</button>
+                <button id="e2e-ts-test-button" class="suite-btn" data-suite="e2e-ts">E2E TS Test</button>
+                <button id="e2e-cs-test-button" class="suite-btn" data-suite="e2e-cs">E2E CS Test</button>
+                <button id="smoke-test-button" class="suite-btn" data-suite="smoke">Performance - k6 Smoke Test</button>
+                <button id="spike-test-button" class="suite-btn" data-suite="spike">Performance - k6 Spike Test</button>
+                </aside>
+                <div class="runner-main">
+                    <div class="runner-main-top">
+                        <span id="runner-status" class="status-idle">Idle</span>
+                        <div id="progress-bar">
+                            <div class="progress-fill"></div>
+                        </div>
+                        <button id="last-report-button" disabled>Open Last Report</button>
+                    </div>
+                    <pre id="live-console"></pre>
+                </div>
+            </div>
         </section>
         <section id="test-results" class="page-section">
 
@@ -49,6 +75,6 @@
 
         <script src="/js/navigation.js"></script>
         <script src="/js/code-viewer.js"></script>
-
+        <script src="/js/test-runner.js"></script>
     </body>
 </html>
