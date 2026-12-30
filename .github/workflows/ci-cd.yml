@@ -12,7 +12,7 @@ jobs:
         runs-on: [self-hosted, proxmox]
         steps:
             - name: Get Code
-              uses: actions/checkout@v4
+              uses: actions/checkout@v6
             - name: Build Test container
               run: docker compose run --rm unit-tests
     deploy:
@@ -23,5 +23,6 @@ jobs:
               working-directory: /mnt/storage-data/portfolio-qa
               run: |
                   git pull origin main
+                  git pull https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git main
                   docker compose up -d --build ecommerce portfolio-api
                   docker image prune -f
