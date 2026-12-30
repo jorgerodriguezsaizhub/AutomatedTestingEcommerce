@@ -139,6 +139,39 @@ header{
     background-color: rgba(210, 153, 34, 0.05);
 }
 
+.arch-lanes {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 48px;
+    width: 100%;
+    flex-wrap: wrap;
+}
+
+.arch-lane {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.arch-info-header {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+}
+
+.arch-info-details {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 24px;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #334155;
+}
+
 .arch-node{
     display: flex;
     flex-direction: column;
@@ -152,6 +185,15 @@ header{
     font-size: 20px;
     color: #8b949e;
     font-weight: bold;
+}
+
+.arch-tag {
+    background-color: #1e293b;
+    border: 1px solid #475569;
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 0.85rem;
+    color: #e2e8f0;
 }
 
 .feature-grid, .skills-grid{
@@ -174,6 +216,25 @@ header{
     padding: 20px; 
     margin-top: 20px; 
     border-radius: 6px;
+}
+
+#arch-role {
+    font-size: 0.9rem;
+    color: #60a5fa;
+    font-weight: 500;
+}
+
+#arch-highlights {
+    margin: 8px 0 0;
+    padding-left: 20px;
+    line-height: 1.6;
+}
+
+#arch-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
 }
 
 #navigation-bar{
