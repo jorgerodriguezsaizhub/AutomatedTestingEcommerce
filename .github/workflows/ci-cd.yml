@@ -22,7 +22,7 @@ jobs:
             - name: Deploy Code tomain branch
               working-directory: /mnt/storage-data/portfolio-qa
               run: |
-                  git pull origin main
                   git pull https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git main
+                  git pull origin main
                   docker compose up -d --build ecommerce portfolio-api
                   docker image prune -f
