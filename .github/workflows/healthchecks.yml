@@ -1,0 +1,18 @@
+name: E2E HealthCheck
+
+on:
+    schedule:
+        - cron: '0 8 * * *'
+    workflow_dispatch:
+concurrency:
+    group: e2e-healthcheck
+    cancel-in-progress: false
+jobs:
+    healthcheck:
+        runs-on: [self-hosted, proxmox]
+        steps:
+            - name: run e2e tests
+              working-directory: /mnt/storage-data/portfolio-qa
+              run: |
+                docker compose run --rm e2e-ts
+                docker compose run --rm e2e-cs
