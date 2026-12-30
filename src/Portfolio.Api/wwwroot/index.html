@@ -62,44 +62,91 @@
             </div>
             <div id="arch-view" class="subtab-panel active">
                 <div class="arch-diagram">
-                    <div class="arch-row">
-                        <button class="arch-node" data-node="browser">
-                            <strong>Browser</strong>
-                            <span>HTTPS / WebSockets</span>
-                        </button>
-                        <span class="arch-arrow">→</span>
-                        <button class="arch-node" data-node="cloudflare">
-                            <strong>Cloudflare Tunnel</strong>
-                            <span>cloudflared + Rate Limit</span>
-                        </button>
-                    </div>
+                    <div class="arch-lanes">
+                        <div class="arch-lane">
+                            <div class="arch-row">
+                                <button class="arch-node" data-node="browser">
+                                    <strong>Browser</strong>
+                                    <span>HTTPS / WebSockets</span>
+                                </button>
+                                <span class="arch-arrow">→</span>
+                                <button class="arch-node" data-node="cloudflare">
+                                    <strong>Cloudflare Tunnel</strong>
+                                    <span>cloudflared + Rate Limit</span>
+                                </button>
+                            </div>
+                            <span class="arch-arrow">↓</span>
+                        </div>                    
 
-                    <span class="arch-arrow">↓</span>
+                        <div class="arch-lane">
+                            <button class="arch-node" data-node="github">
+                                <strong>GitHub Actions</strong>
+                                <span>CI/CD + Daily Cron</span>
+                            </button>
+                            <span class="arch-arrow">↓</span>
+                        </div>
+                    </div>
 
                     <div class="arch-zone proxmox">
                         <span class="zone-label">Private Cloud Infrastructure - Proxmox</span>
 
-                        <button class="arch-node" data-node="portfolio">
-                            <strong>Portfolio API (.NET + SignalR)</strong>
-                            <span>Connected to docker.sock</span>
-                        </button>
+                        <div class="arch-lanes">
+                            <div class="arch-lane">
+                                <button class="arch-node" data-node="portfolio">
+                                    <strong>Portfolio API (.NET + SignalR)</strong>
+                                    <span>Connected to docker.sock</span>
+                                </button>
 
-                        <span class="arch-arrow">↓</span>
-
+                                <span class="arch-arrow">↓</span>
+                            </div>
+                        
+                            <div class="arch-lane">
+                                <button class="arch-node" data-node="runner">
+                                    <strong>Self-Hosted Runner</strong>
+                                    <span>systemd · label: proxmox</span>
+                                </button>
+                                <span class="arch-arrow">↓</span>
+                            </div>
+                        </div>
+                        
                         <div class="arch-zone internal">
                             <span class="zone-label">Internal Net</span>
 
                             <div class="arch-row">
-                                <button class="arch-node" data-node="ecommerce"> Fake Shop + Chaos API</button>
+                                <button class="arch-node" data-node="ecommerce"> 
+                                    <strong>Fake Shop + Chaos API</strong>
+                                    <span>Target App (.NET)</span>
+                                </button>
                                 <span class="arch-arrow">←→</span>
-                                <button class="arch-node" data-node="tests">Test Containers</button>
+                                <button class="arch-node" data-node="tests">
+                                    <strong>Test Containers</strong>
+                                    <span>xUnit · Playwright · k6</span>
+                                </button>
                             </div>
                         </div>
+                        <span class="arch-arrow">↓</span>
+                        <button class="arch-node" data-node="storage">
+                            <strong>Persistent Storage</strong>
+                            <span>Playwright Reports · Traces · k6 JSON</span>
+                        </button>
                     </div>                    
                 </div>
                 <div id="arch-info">
-                    <h3 id="arch-title"></h3>
+                    <div class="arch-info-header">
+                        <h3 id="arch-title"></h3>
+                        <span id="arch-role"></span>
+                    </div>
                     <p id="arch-description"></p>
+                    <div class="arch-info-details">
+                        <div>
+                            <h4>Key Engineering Highlights</h4>
+                            <ul id="arch-highlights"></ul>
+                        </div>
+                        <div>
+                            <h4>Stack & Protocols</h4>
+                            <div id="arch-tags"></div>
+                        </div>
+                    </div>
                 </div>
             </div>
             <div id="tests-view" class="subtab-panel">
