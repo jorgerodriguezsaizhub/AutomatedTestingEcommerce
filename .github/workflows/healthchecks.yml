@@ -1,4 +1,4 @@
-name: E2E HealthCheck
+name: Daily HealthCheck
 
 on:
     schedule:
@@ -11,8 +11,14 @@ jobs:
     healthcheck:
         runs-on: [self-hosted, proxmox]
         steps:
-            - name: run e2e tests
+            - name: Run E2E Typescript Tests
               working-directory: /mnt/storage-data/portfolio-qa
-              run: |
-                docker compose run --rm e2e-ts
-                docker compose run --rm e2e-cs
+              run: docker compose run --rm e2e-ts
+            - name: Run E2E C# Tests
+              if: always()
+              working-directory: /mnt/storage-data/portfolio-qa
+              run: docker compose run --rm e2e-cs
+            - name: Run k6 Smoke Test
+              if: always()
+              working-directory: /mnt/storage-data/portfolio-qa
+              run: docker compose run --rm k6 run --summary-export=/k6-tests/smoke-summary.json /k6-tests/smoke-test.js
