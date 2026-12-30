@@ -23,21 +23,105 @@
         </header>
 
         <section id="home" class="page-section active">
+            <h1>Jorge Rodríguez Saiz - Senior Technical QA | Test Automation & SDET</h1>
+            <p>Technical QA Engineer with 5+ years of experience in AAA software environments, combining deep QA methodology with hands-on software development in .NET and C#. Experienced in building internal testing tools, validating complex pipelines, and leading feature quality across international teams. Specialized in full-stack test automation (Playwright in TypeScript & C#, xUnit, k6) and containerized CI/CD infrastructures.</p>
+            <button class="cta-btn" data-target="how-it-works">Explore Architecture & Code</button>
+            <button class="cta-btn" data-target="launch-tests">Try Live Test Runner</button>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3>Full-Stack Test Automation</h3>
+                    <ul>
+                        <li>E2E Testing with Playwright in TypeScript and C#</li>
+                        <li>Unit/Integration Testing with xUnit, Moq and FluentAssertions</li>
+                        <li>Performance Testing with k6</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h3>Live Execution & Chaos Engineering</h3>
+                    <ul>
+                        <li>Ephemeral Containerization with Docker</li>
+                        <li>Log Streaming with SignalR</li>
+                        <li>Bug injection on-demand</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h3>Self-Hosted Proxmox Infrastructure</h3>
+                    <ul>
+                        <li>On-Premise Server in Proxmox with Docker internal net</li>
+                        <li>Secure Access through Cloudflare Tunnel with Rate Limit</li>
+                    </ul>
+                </div>
+            </div>
 
         </section>
         <section id="how-it-works" class="page-section">
-            <div id="test-buttons">
-                <button class="flow-btn active" data-flow="login">Login Tests</button>
-                <button class="flow-btn" data-flow="search">Search Tests</button>
-                <button class="flow-btn" data-flow="catalogue">Catalogue Tests</button>
-                <button class="flow-btn" data-flow="checkout">Checkout Tests</button>
+            <div id="subtab-bar">
+                <button class="subtab-btn active" data-subtab="arch-view">System Architecture</button>
+                <button class="subtab-btn" data-subtab="tests-view">Test Suites</button>
             </div>
-            <div id="language-buttons">
-                <button class="lang-btn active" data-lang="ts">Typescript</button>
-                <button class="lang-btn" data-lang="cs">C#</button>
+            <div id="arch-view" class="subtab-panel active">
+                <div class="arch-diagram">
+                    <div class="arch-row">
+                        <button class="arch-node" data-node="browser">
+                            <strong>Browser</strong>
+                            <span>HTTPS / WebSockets</span>
+                        </button>
+                        <span class="arch-arrow">→</span>
+                        <button class="arch-node" data-node="cloudflare">
+                            <strong>Cloudflare Tunnel</strong>
+                            <span>cloudflared + Rate Limit</span>
+                        </button>
+                    </div>
+
+                    <span class="arch-arrow">↓</span>
+
+                    <div class="arch-zone proxmox">
+                        <span class="zone-label">Private Cloud Infrastructure - Proxmox</span>
+
+                        <button class="arch-node" data-node="portfolio">
+                            <strong>Portfolio API (.NET + SignalR)</strong>
+                            <span>Connected to docker.sock</span>
+                        </button>
+
+                        <span class="arch-arrow">↓</span>
+
+                        <div class="arch-zone internal">
+                            <span class="zone-label">Internal Net</span>
+
+                            <div class="arch-row">
+                                <button class="arch-node" data-node="ecommerce"> Fake Shop + Chaos API</button>
+                                <span class="arch-arrow">←→</span>
+                                <button class="arch-node" data-node="tests">Test Containers</button>
+                            </div>
+                        </div>
+                    </div>                    
+                </div>
+                <div id="arch-info">
+                    <h3 id="arch-title"></h3>
+                    <p id="arch-description"></p>
+                </div>
             </div>
-            <span id="filename"></span>
-            <div id="monaco-container"></div>
+            <div id="tests-view" class="subtab-panel">
+                <div id="test-buttons">
+                    <button class="flow-btn" data-flow="unit-stock" data-availablelangs="cs">Unit - Stock Tests</button>
+                    <button class="flow-btn" data-flow="unit-payment" data-availablelangs="cs">Unit - Payment Tests</button>
+                    <button class="flow-btn" data-flow="integration" data-availablelangs="cs">Integration Tests</button>
+                    <button class="flow-btn active" data-flow="login" data-availablelangs="ts,cs">Login Tests</button>
+                    <button class="flow-btn" data-flow="search" data-availablelangs="ts,cs">Search Tests</button>
+                    <button class="flow-btn" data-flow="catalogue" data-availablelangs="ts,cs">Catalogue Tests</button>
+                    <button class="flow-btn" data-flow="checkout" data-availablelangs="ts,cs">Checkout Tests</button>
+                    <button class="flow-btn" data-flow="smoke" data-availablelangs="js">Smoke Test</button>
+                    <button class="flow-btn" data-flow="spike" data-availablelangs="js">Spike Test</button>
+                </div>
+                <div id="language-buttons">
+                    <button class="lang-btn active" data-lang="ts">Typescript</button>
+                    <button class="lang-btn" data-lang="cs">C#</button>
+                    <button class="lang-btn" data-lang="js">Javascript</button>
+                </div>
+                <span id="filename"></span>
+                <div id="monaco-container"></div>
+            </div>
         </section>
         <section id="launch-tests" class="page-section">
             <div class="runner-layout">
@@ -96,12 +180,107 @@
             </div>
         </section>
         <section id="cv-and-contact" class="page-section">
+            <div class="cv-header">
+                <h1>Jorge Rodríguez Saiz</h1>
+                <h2>Senior Technical QA Engineer | Test Automation & SDET</h2>
+                <h2>Madrid, Spain · Open to Remote</h2>
+                <a href="/assets/Jorge-Rodriguez-Saiz-CV.pdf" download class="cta-btn">Download CV (PDF)</a>
+                <a href="https://linkedin.com/in/jorge-rodriguez-saiz/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://github.com/jorgerodriguezsaizhub/AutomatedTestingEcommerce" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="mailto:jorge.rodriguez.saiz@gmail.com" target="_blank" rel="noopener noreferrer">Email</a>
+            </div>
 
+            <p>Technical QA Engineer with 5+ years of experience in AAA software environments, combining deep QA methodology with hands-on software development in .NET and C#. Experienced in building internal testing tools, validating complex pipelines, and leading feature quality across international teams. Specialized in full-stack test automation (Playwright in TypeScript & C#, xUnit, k6) and containerized CI/CD infrastructures.</p>
+            <div class="credentials-grid">
+                <div class="credentials-card">
+                    <h3>5+ Years Technical QA</h3>
+                </div>
+                <div class="credentials-card">
+                    <h3>ISTQB CTFL</h3>
+                </div>
+                <div class="credentials-card">
+                    <h3>C1 English</h3>
+                </div>
+                <div class="credentials-card">
+                    <h3>C# · TypeScript · Docker</h3>
+                </div>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>Test Automation</h3>
+                    <ul>
+                        <li>E2E Testing - Playwright (TS & C#)</li>
+                        <li>Unit/Integration Testing - xUnit, Moq, FluentAssertions</li>
+                        <li>Performance Testing - k6 (Javascript)</li>
+                        <li>Test Planning</li>
+                        <li>ISTQB CTFL</li>
+                    </ul>
+                </div>
+                <div class="skill-card">
+                    <h3>Languages & Backend</h3>
+                    <ul>
+                        <li>C# and .NET</li>
+                        <li>TypeScript</li>
+                        <li>Javascript</li>
+                        <li>REST APIs</li>
+                    </ul>
+                </div>
+                <div class="skill-card">
+                    <h3>DevOps & Tooling</h3>
+                    <ul>
+                        <li>Git</li>
+                        <li>Docker</li>
+                        <li>Proxmox</li>
+                        <li>GitHub Actions</li>
+                        <li>Jira/JQL</li>
+                        <li>Perforce/UGS</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="cv-card">
+                <div class="cv-roles">
+                    <h3>QA roles - 2K Games · Madrid, Oct 2021 - Present</h3>
+                    <ul>
+                        <li>Technical Test Analyst 2 - Senior Development QA Tester</li>
+                        <li>Development QA Tester</li>
+                        <li>QA Tester</li>
+                    </ul>
+                </div>
+                <div class="cv-achievements">
+                    <h3>Main achievements</h3>
+                    <ul>
+                        <li>Built firmware installer for consoles</li>
+                        <li>Built parameterized game launcher for testing</li>
+                        <li>Feature ownership</li>
+                        <li>Pipeline validation (Unreal Engine, Perforce and UGS)</li>
+                    </ul>
+                </div>
+                <div class="cv-education">
+                    <h3>Education</h3>
+                    <div class="cv-studies">
+                        <ul>
+                            <li>Bachelor's Degree in Video Game Creation and Development</li>
+                            <li>ISTQB Certified Tester Foundation</li>
+                        </ul>
+                    </div>
+                    <div class="cv-languages">
+                        <ul>
+                            <li>Spanish - Native</li>
+                            <li>English<ul>
+                                <li>Cambridge C1</li>
+                                <li>5+ years working 100% in English in an international AAA environment</li>
+                            </ul></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
         </section>
 
         <script src="/js/navigation.js"></script>
         <script src="/js/code-viewer.js"></script>
         <script src="/js/test-runner.js"></script>
-        <script src="/js/results.js?v=2"></script>
+        <script src="/js/results.js"></script>
+        <script src="/js/architecture.js"></script>
     </body>
 </html>
