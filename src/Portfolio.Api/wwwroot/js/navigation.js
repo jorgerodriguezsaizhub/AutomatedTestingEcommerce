@@ -13,6 +13,12 @@ document.querySelectorAll(".nav-btn").forEach(btn => {
     })
 });
 
+document.querySelectorAll(".cta-btn[data-target]").forEach(btn => {
+    btn.addEventListener("click", () => {
+        window.location.hash = btn.dataset.target;
+    })
+});
+
 function handleHashChange() {
     const locationHash = window.location.hash.slice(1) || "home";
     showSection(locationHash);
