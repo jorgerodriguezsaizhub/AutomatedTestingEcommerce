@@ -15,7 +15,16 @@ Directory.CreateDirectory(playwrightReportPath);
 
 var app = builder.Build();
 app.UseDefaultFiles();
-app.UseStaticFiles();
+
+app.UseStaticFiles(new StaticFileOptions
+{
+    OnPrepareResponse = ctx =>
+    {
+        // Force browsers and Cloudflare to revalidate static assets
+        ctx.Context.Response.Headers.CacheControl = "no-cache";
+    }
+});
+
 app.UseStaticFiles(new StaticFileOptions
 {
     FileProvider = new PhysicalFileProvider(playwrightReportPath),
