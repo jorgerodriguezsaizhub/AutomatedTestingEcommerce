@@ -10,7 +10,7 @@ public class SearchTests : BaseE2ETests
         CataloguePage cataloguePage = new CataloguePage(Page);
         await cataloguePage.GoToAsync();
         await cataloguePage.SearchProductAsync("Amazing");
-        await Expect(cataloguePage.AddToCartButtons).ToHaveCountAsync(1);
+        await Expect(cataloguePage.ProductCards).ToHaveCountAsync(1);
     }
 
     [Test]

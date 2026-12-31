@@ -3,7 +3,7 @@ using Microsoft.Playwright;
 namespace E2E_csharp.Pages;
 
 /// <summary>
-/// Pago Objecto for Success checkout tests
+/// Page Object for Success checkout tests
 /// </summary>
 public class SuccessPage
 {

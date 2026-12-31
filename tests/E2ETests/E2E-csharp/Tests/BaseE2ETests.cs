@@ -17,9 +17,9 @@ public abstract class BaseE2ETests : PageTest
         };
     }
 
-/// <summary>
-/// Restores stock via API vefore each test
-/// </summary>
+    /// <summary>
+    /// Restores stock via API before each test
+    /// </summary>
     [SetUp]
     public async Task ResetShop()
     {
