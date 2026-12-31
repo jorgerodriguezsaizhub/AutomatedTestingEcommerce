@@ -3,6 +3,18 @@
     <head>
         <meta charset="UTF-8">
         <title>Portfolio - Jorge Rodriguez</title>
+        <meta name="description" content="Interactive QA Automation &amp; Chaos Engineering platform self-hosted on Proxmox. Run Playwright (TS &amp; C#), xUnit, and k6 suites live with real-time SignalR logs.">
+
+        <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+
+        <meta property="og:type" content="website">
+        <meta property="og:url" content="https://portfolio.jorlon.es/">
+        <meta property="og:title" content="Jorge Rodríguez Saiz — Technical QA | Test Automation &amp; SDET">
+        <meta property="og:description" content="Self-hosted QA Automation platform on Proxmox with live Docker test execution, Chaos API bug injection, dual Playwright (TS/C#), xUnit, k6, and SignalR streaming.">
+        <meta property="og:image" content="https://portfolio.jorlon.es/assets/og-image.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+
         <link rel="stylesheet" href="/css/styles.css">
         <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.7/signalr.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -199,9 +211,13 @@
             </div>
         </section>
         <section id="test-results" class="page-section">
-            <div id="e2e-ts-report">
-                <a href="/reports/e2e-ts/index.html" target="_blank" rel="noopener noreferrer">Open Playwright Report</a>
+            <div class="e2e-results">
+                <div>Disclaimer: since Playwright in C# does not generate a report I cannot show here the results.</div>
+                <div id="e2e-ts-report">
+                    <a href="/reports/e2e-ts/index.html" target="_blank" rel="noopener noreferrer">Open Playwright Report</a>
+                </div>
             </div>
+            
             <div id="k6-reports">
                 <button class="k6-btn active" data-k6="smoke">Smoke Test Results</button>
                 <button class="k6-btn" data-k6="spike">Spike Test Results</button>
