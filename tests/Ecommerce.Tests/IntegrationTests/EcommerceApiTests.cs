@@ -60,6 +60,7 @@ public class EcommerceApiTests : IClassFixture<WebApplicationFactory<Program>>
         {
             builder.ConfigureServices(services =>
             {
+                // Replace DummyPaymentGateway with a failing mock to verify stock stays untouched when payment is rejected.
                 services.AddSingleton(paymentMock.Object);
             });
         }).CreateClient();
@@ -100,6 +101,7 @@ public class EcommerceApiTests : IClassFixture<WebApplicationFactory<Program>>
     [InlineData(1, 1, HttpStatusCode.OK, 4, "amazing")]
     public async Task Checkout_GivenHappyPath_ReturnsOkStatusCodeAndChangesStock(int productId, int amountToBuy, HttpStatusCode expectedHttpStatusCode, int expectedRemainingStock, string productQuery)
     {
+        // Spin up an isolated host instance so stock mutations do not leak into other tests sharing _factory.
         var client = _factory.WithWebHostBuilder(builder => { }).CreateClient();
         CartRequest cartItem = new CartRequest(productId, amountToBuy);
         CartRequest[] cartItems = new CartRequest[] { cartItem };
@@ -131,6 +133,7 @@ public class EcommerceApiTests : IClassFixture<WebApplicationFactory<Program>>
     [Fact]
     public async Task ResetStock_AfterPurchase_ReturnsOriginalStock()
     {
+        // Spin up an isolated host instance so stock mutations do not leak into other tests sharing _factory.
         var client = _factory.WithWebHostBuilder(builder => { }).CreateClient();
         await client.PostAsJsonAsync("/api/checkout", new CheckoutRequest(new CartRequest[] { new CartRequest(1, 1) }));
         var response = await client.PostAsync("/api/reset", null);

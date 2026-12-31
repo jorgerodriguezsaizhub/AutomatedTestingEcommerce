@@ -19,6 +19,7 @@ public class InMemoryStockServiceTests
 
     [Theory]
     [InlineData("amazing", "Amazing Product")]
+    [InlineData("great", "Great Product")]
     public void SearchProducts_GivenExistingProduct_ReturnsExpectedProduct(string searchQuery, string expectedProductName)
     {
         List<Product> results = _sut.SearchProducts(searchQuery);
@@ -50,7 +51,6 @@ public class InMemoryStockServiceTests
         product.Should().NotBeNull();
 
         product!.Stock.Should().Be(expectedRemainingStock);
-        
     }
 
     [Theory]
@@ -95,4 +95,3 @@ public class InMemoryStockServiceTests
         product!.Stock.Should().Be(5);
     }
 }
-

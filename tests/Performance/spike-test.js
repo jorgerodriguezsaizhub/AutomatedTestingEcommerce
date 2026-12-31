@@ -1,6 +1,8 @@
 import http from 'k6/http';
 import { check, sleep } from 'k6';
 
+// Spike test: simulates a sudden surge to 50 VUs to validate store stability (p95 < 500ms, <5% errors).
+
 const BASE_URL = __ENV.BASE_URL || 'http://localhost:8080';
 
 export const options = {
