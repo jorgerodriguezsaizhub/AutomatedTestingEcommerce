@@ -1,16 +1,18 @@
-import { Page, Locator } from "@playwright/test";
+import { Page, Locator } from '@playwright/test';
 
+/** Page Object for the Catalogue page. */
 export class CataloguePage{
     
     readonly page: Page;
 
-    readonly searchProductInput: Locator;
-    readonly searchProductButton: Locator;
-    readonly addToCartButtons: Locator;
+    private readonly searchProductInput: Locator;
+    private readonly searchProductButton: Locator;
+    private readonly addToCartButtons: Locator;
+    private readonly cartButton: Locator;
+    private readonly resetButton: Locator;
+    private readonly logoutButton: Locator;
+
     readonly productCards: Locator;
-    readonly cartButton: Locator;
-    readonly resetButton: Locator;
-    readonly logoutButton: Locator;
     readonly cartCount: Locator;
 
     constructor(page: Page) {
@@ -36,6 +38,7 @@ export class CataloguePage{
     }
 
     async addToCartCurrentProducts() {
+        // locator.all() does not auto-wait; wait for the first button so /api/products finishes rendering.
         await this.addToCartButtons.first().waitFor();
         for (const button of await this.addToCartButtons.all()) {
             await button.click();
@@ -48,10 +51,6 @@ export class CataloguePage{
 
     async goToCheckout() {
         await this.cartButton.click();
-    }
-
-    async resetStore() {
-        await this.resetButton.click();
     }
 
     async logout() {

@@ -1,4 +1,5 @@
 services:
+  # --- Core Runtime Services ---
   ecommerce:
     build:
       context: ./src/Ecommerce.Api
@@ -11,6 +12,7 @@ services:
       - "8080"
     networks:
       - qa-internal-net
+      
   portfolio-api:
     build:
       context: ./src/Portfolio.Api
@@ -22,10 +24,12 @@ services:
     expose:
       - "8080"
     volumes:
+      # Allows Portfolio API to orchestrate sibling test containers via the host Docker
       - /var/run/docker.sock:/var/run/docker.sock
       - /mnt/storage-data/portfolio-qa:/mnt/storage-data/portfolio-qa
     networks:
       - qa-internal-net
+  
   cloudflared:
     image: cloudflare/cloudflared:latest
     container_name: cloudflared
@@ -36,9 +40,12 @@ services:
     networks:
       - tunnel-exit-net
       - qa-internal-net
+  
+  # --- Ephemeral Test Runners
   unit-tests:
     image: mcr.microsoft.com/dotnet/sdk:10.0
     profiles: ["tests"]
+    # Run as non-root host UID so generated reports belong to the host user; redirect CLI cache to /tmp
     user: "1000:1000"
     volumes:
       - ./src:/workspace/src
@@ -47,10 +54,12 @@ services:
     environment:
       - DOTNET_CLI_HOME=/tmp
     command: "dotnet test tests/Ecommerce.Tests/Ecommerce.Tests.csproj"
+  
   e2e-ts:
     image: mcr.microsoft.com/playwright:v1.66.0-noble
     profiles: ["tests"]
     user: "1000:1000"
+    # Prevents Chromium crashes caused by Docker's default 64MB limit.
     shm_size: "1gb"
     volumes:
       - ./tests/E2ETests/E2E-ts:/e2e-ts
@@ -61,13 +70,16 @@ services:
     command: "npx playwright test"
     networks:
       - qa-internal-net
+ 
   e2e-cs:
     image: mcr.microsoft.com/playwright/dotnet:v1.66.1-noble
     profiles: ["tests"]
     user: "1000:1000"
+    # Prevents Chromium crashes caused by Docker's default 64MB limit.
     shm_size: "1gb"
     volumes:
       - ./tests/E2ETests/E2E-csharp:/e2e-cs
+      # Reuses host NuGet cache so 'dotnet test --no-restore' runs offline inside qa-internal-net.
       - /home/jorge/.nuget/packages:/home/jorge/.nuget/packages
     working_dir: /e2e-cs
     environment:
@@ -77,6 +89,7 @@ services:
     command: "dotnet test --no-restore"
     networks:
       - qa-internal-net
+  
   k6:
     image: grafana/k6
     profiles: ["tests"]
@@ -87,9 +100,11 @@ services:
       - ./tests/Performance:/k6-tests
     networks:
       - qa-internal-net
+
 networks:
   qa-internal-net:
     driver: bridge
+    # Blocks outbound internet access; isolates target app and test runners from the host LAN.
     internal: true
   tunnel-exit-net:
     driver: bridge

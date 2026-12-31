@@ -1,11 +1,12 @@
-import { Page, Locator } from "@playwright/test";
+import { Page, Locator } from '@playwright/test';
 
+/** Page Object for the Checkout page. */
 export class CheckoutPage{
     readonly page: Page;
 
-    readonly checkoutButton: Locator;
-    readonly clearCartButton: Locator;
-    readonly removeItemButtons: Locator;
+    private readonly checkoutButton: Locator;
+    private readonly clearCartButton: Locator;
+    private readonly removeItemButtons: Locator;
     readonly productCards: Locator;
     readonly checkoutMessage: Locator;
 

@@ -1,10 +1,11 @@
 import { Page, Locator } from '@playwright/test';
 
+/** Page Object for the Login page. */
 export class LoginPage{
     readonly page: Page;
-    readonly userName: Locator;
-    readonly password: Locator;
-    readonly loginButton: Locator;
+    private readonly userName: Locator;
+    private readonly password: Locator;
+    private readonly loginButton: Locator;
     readonly loginMessage: Locator;
 
     constructor(page: Page) {
