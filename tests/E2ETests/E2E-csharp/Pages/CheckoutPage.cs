@@ -1,14 +1,18 @@
 using Microsoft.Playwright;
+
 namespace E2E_csharp.Pages;
 
+/// <summary>
+/// Page Object for checkout and cart management tests
+/// </summary>
 public class CheckoutPage
 {
     private readonly IPage _page;
     private readonly ILocator _checkoutButton;
     private readonly ILocator _clearCartButton;
+    private readonly ILocator _removeOneButtons;
     public ILocator ProductCards { get; }
     public ILocator CheckoutMessage { get; }
-    private readonly ILocator _removeOneButtons;
 
     public CheckoutPage(IPage page)
     {

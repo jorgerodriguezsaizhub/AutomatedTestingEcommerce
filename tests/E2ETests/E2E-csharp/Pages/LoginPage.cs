@@ -1,6 +1,10 @@
 using Microsoft.Playwright;
+
 namespace E2E_csharp.Pages;
 
+/// <summary>
+/// Page Object for Logins tests
+/// </summary>
 public class LoginPage
 {
     private readonly IPage _page;
@@ -12,7 +16,7 @@ public class LoginPage
 
     public LoginPage(IPage page)
     {
-        this._page = page;
+        _page = page;
 
         _userName = _page.GetByTestId("username-input");
         _password = _page.GetByTestId("password-input");
@@ -30,7 +34,7 @@ public class LoginPage
         await _userName.FillAsync(name);
         await _password.FillAsync(pass);
     }
-    
+
     public async Task ClickLoginButtonAsync()
     {
         await _loginButton.ClickAsync();

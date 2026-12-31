@@ -1,6 +1,10 @@
 using Microsoft.Playwright;
+
 namespace E2E_csharp.Pages;
 
+/// <summary>
+/// Page Object for Catalogue test flow
+/// </summary>
 public class CataloguePage
 {
     private readonly IPage _page;
@@ -42,6 +46,7 @@ public class CataloguePage
 
     public async Task AddToCartCurrentProductsAsync()
     {
+        // Locator.AllAsync() does not auto-wait; wait for the first button so /api/products finishes rendering.
         await AddToCartButtons.First.WaitForAsync();
         foreach (ILocator button in await AddToCartButtons.AllAsync())
         {
@@ -57,7 +62,7 @@ public class CataloguePage
     {
         await _goToCheckoutButton.ClickAsync();
     }
-    
+
     public async Task LogoutAsync()
     {
         await _logoutButton.ClickAsync();

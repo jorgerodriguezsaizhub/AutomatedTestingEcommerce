@@ -13,7 +13,7 @@ public class CheckoutTests: BaseE2ETests
         SuccessPage successPage = new SuccessPage(Page);
         await cataloguePage.GoToAsync();
         await cataloguePage.AddToCartCurrentProductsAsync();
-        await Expect(cataloguePage.CartCount).ToContainTextAsync("4");
+        await Expect(cataloguePage.CartCount).ToHaveTextAsync("4");
 
         await cataloguePage.GoToCheckoutAsync();
         await Expect(Page).ToHaveURLAsync(new Regex(@"checkout\.html"));
@@ -24,7 +24,7 @@ public class CheckoutTests: BaseE2ETests
         await successPage.GoBackToCatalogueAsync();
         await Expect(Page).ToHaveURLAsync(new Regex(@"catalogue\.html"));
 
-        await Expect(cataloguePage.ProductCards.First).ToContainTextAsync("Stock: 4");
+        await Expect(cataloguePage.ProductCards.First).ToHaveTextAsync("Stock: 4");
     }
 
     [Test]
@@ -35,7 +35,7 @@ public class CheckoutTests: BaseE2ETests
 
         await cataloguePage.GoToAsync();
         await cataloguePage.AddToCartCurrentProductsAsync();
-        await Expect(cataloguePage.CartCount).ToContainTextAsync("4");
+        await Expect(cataloguePage.CartCount).ToHaveTextAsync("4");
 
         await cataloguePage.GoToCheckoutAsync();
         await Expect(Page).ToHaveURLAsync(new Regex(@"checkout\.html"));
@@ -60,7 +60,7 @@ public class CheckoutTests: BaseE2ETests
         await Expect(Page).ToHaveURLAsync(new Regex(@"checkout\.html"));
 
         await checkoutPage.RemoveFirstItemFromCartAsync();
-        await Expect(checkoutPage.ProductCards.First).ToContainTextAsync("Amount: 1");
+        await Expect(checkoutPage.ProductCards.First).ToHaveTextAsync("Amount: 1");
     }
 
     [Test]

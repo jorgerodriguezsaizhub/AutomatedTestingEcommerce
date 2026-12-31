@@ -1,11 +1,15 @@
 using Microsoft.Playwright;
+
 namespace E2E_csharp.Pages;
 
+/// <summary>
+/// Pago Objecto for Success checkout tests
+/// </summary>
 public class SuccessPage
 {
     private readonly IPage _page;
-    public ILocator SuccessMessage { get; }
     private readonly ILocator _backToCatalogueButton;
+    public ILocator SuccessMessage { get; }
 
     public SuccessPage(IPage page)
     {

@@ -7,3 +7,6 @@ playwright-report/
 test-results/
 blob-report/
 tests/Performance/*-summary.json
+TestResults/
+*.user
+.DS_Store

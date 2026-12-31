@@ -19,7 +19,7 @@ public class SearchTests : BaseE2ETests
         CataloguePage cataloguePage = new CataloguePage(Page);
         await cataloguePage.GoToAsync();
         await cataloguePage.SearchProductAsync("");
-        await Expect(cataloguePage.AddToCartButtons).ToHaveCountAsync(4);
+        await Expect(cataloguePage.ProductCards).ToHaveCountAsync(4);
     }
 
     [Test]
@@ -28,6 +28,6 @@ public class SearchTests : BaseE2ETests
         CataloguePage cataloguePage = new CataloguePage(Page);
         await cataloguePage.GoToAsync();
         await cataloguePage.SearchProductAsync("fakeproduct");
-        await Expect(cataloguePage.AddToCartButtons).ToHaveCountAsync(0);
+        await Expect(cataloguePage.ProductCards).ToHaveCountAsync(0);
     }
 }

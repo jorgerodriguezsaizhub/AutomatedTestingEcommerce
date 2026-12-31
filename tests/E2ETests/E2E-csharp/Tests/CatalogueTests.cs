@@ -1,5 +1,4 @@
 using System.Text.RegularExpressions;
-
 using E2E_csharp.Pages;
 
 namespace E2E_csharp.Tests;
@@ -12,7 +11,7 @@ public class CatalogueTests : BaseE2ETests
         CataloguePage cataloguePage = new CataloguePage(Page);
         await cataloguePage.GoToAsync();
         await cataloguePage.AddToCartCurrentProductsAsync();
-        await Expect(cataloguePage.CartCount).ToContainTextAsync("4");
+        await Expect(cataloguePage.CartCount).ToHaveTextAsync("4");
     }
 
     [Test]
