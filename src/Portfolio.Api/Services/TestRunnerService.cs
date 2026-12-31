@@ -12,11 +12,18 @@ public enum StartSuiteResult
     InvalidBug
 }
 
+/// <summary>
+/// Handles Test execution from Portfolio Web
+/// </summary>
 public class TestRunnerService
 {
+    private const string RepoRoot = "/mnt/storage-data/portfolio-qa";
     private readonly IHubContext<TestRunnerHub> _hubContext;
     private readonly IHttpClientFactory _httpClientFactory;
-    private readonly SemaphoreSlim _lock = new SemaphoreSlim(1, 1);
+
+    // prevents tests from being started if another is running
+    private readonly SemaphoreSlim _lock = new(1, 1);
+    string[] acceptedBugTypes = new string[] { "none", "checkout-500", "slow-products", "empty-products" };
 
     public bool IsRunning => _lock.CurrentCount == 0;
 
@@ -26,15 +33,17 @@ public class TestRunnerService
         _httpClientFactory = httpClientFactory;
     }
 
+/// <summary>
+/// Starts suites depending on the parameters given and injects bugs if any.
+/// </summary>
     public StartSuiteResult TryStartSuite(string suite, string? injectedBug)
     {
-        string normalizedBug = string.IsNullOrWhiteSpace(injectedBug) ? "none" : injectedBug.ToLower();
-        string[] acceptedBugTypes = new string[] { "none", "checkout-500", "slow-products", "empty-products" };
+        string normalizedBug = string.IsNullOrWhiteSpace(injectedBug) ? "none" : injectedBug.ToLowerInvariant();
         if (!acceptedBugTypes.Contains(normalizedBug)) return StartSuiteResult.InvalidBug;
         string? arguments = suite switch
         {
             "unit-tests" => "compose run --rm unit-tests",
-            "e2e-ts" => "compose run --rm e2e-ts npx playwright test",
+            "e2e-ts" => "compose run --rm e2e-ts",
             "e2e-cs" => "compose run --rm e2e-cs",
             "smoke" => "compose run --rm k6 run --summary-export=/k6-tests/smoke-summary.json /k6-tests/smoke-test.js",
             "spike" => "compose run --rm k6 run --summary-export=/k6-tests/spike-summary.json /k6-tests/spike-test.js",
@@ -44,6 +53,7 @@ public class TestRunnerService
         if (arguments is null) return StartSuiteResult.InvalidSuite;
         if (!_lock.Wait(0)) return StartSuiteResult.AlreadyRunning;
 
+        // Fire-and-forget pattern so the HTTP endpoint returns 202 Accepted immediately while SignalR streams logs.
         _ = Task.Run(() => ExecuteCommandAsync("docker", arguments, normalizedBug));
 
         return StartSuiteResult.Started;
@@ -52,7 +62,7 @@ public class TestRunnerService
     private async Task ReadStreamAsync(StreamReader reader)
     {
         string? line;
-        while((line = await reader.ReadLineAsync()) != null)
+        while ((line = await reader.ReadLineAsync()) != null)
         {
             await _hubContext.Clients.All.SendAsync("ReceiveLog", line);
         }
@@ -76,7 +86,7 @@ public class TestRunnerService
             {
                 FileName = fileName,
                 Arguments = arguments,
-                WorkingDirectory = "/mnt/storage-data/portfolio-qa",
+                WorkingDirectory = RepoRoot,
                 RedirectStandardOutput = true,
                 RedirectStandardError = true,
                 UseShellExecute = false
@@ -99,6 +109,7 @@ public class TestRunnerService
         }
         finally
         {
+            // restores Store to avoid leaving bugs active in case of crash
             if (hasBug)
             {
                 try
@@ -106,7 +117,7 @@ public class TestRunnerService
                     await SetChaosModeAsync("none");
                     await _hubContext.Clients.All.SendAsync("ReceiveLog", "Store restored to healthy state");
                 }
-                catch(Exception ex)
+                catch (Exception ex)
                 {
                     await _hubContext.Clients.All.SendAsync("ReceiveLog", $"Error: {ex.Message}");
                 }

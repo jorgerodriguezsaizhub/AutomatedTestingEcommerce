@@ -1,5 +1,8 @@
 namespace Portfolio.Api.Services;
 
+/// <summary>
+/// Gathers the text from test classes to show on web
+/// </summary>
 public class CodeViewerService
 {
     private const string RepoRoot = "/mnt/storage-data/portfolio-qa";
@@ -20,6 +23,9 @@ public class CodeViewerService
         {("spike", "js"), "tests/Performance/spike-test.js"}
     };
 
+    /// <summary>
+    /// Gets the text inside script files following a dictionary to ensure proper routes.
+    /// </summary>
     public async Task<(string FileName, string Code)?> GetCodeAsync(string flow, string language)
     {
         var key = (flow.ToLower(), language.ToLower());

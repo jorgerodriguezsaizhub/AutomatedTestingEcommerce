@@ -6,6 +6,7 @@ on:
     workflow_dispatch:
 concurrency:
     group: queue
+    # Queue runs instead of cancelling mid-deploy to avoid half-built containers.
     cancel-in-progress: false
 jobs:
     test:
@@ -13,16 +14,17 @@ jobs:
         steps:
             - name: Get Code
               uses: actions/checkout@v6
-            - name: Build Test container
+            - name: Run Unit & Integration Tests
               run: docker compose run --rm unit-tests
     deploy:
         runs-on: [self-hosted, proxmox]
         needs: test
         steps:
-            - name: Deploy Code tomain branch
+            - name: Deploy Code to main branch
               working-directory: /mnt/storage-data/portfolio-qa
               run: |
                   git switch main
+                  # Uses ephemeral GITHUB_TOKEN since the systemd runner has no interactive Git credentials.
                   git pull https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git main
                   docker compose up -d --build ecommerce portfolio-api
                   docker image prune -f

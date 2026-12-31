@@ -2,7 +2,7 @@ using Microsoft.AspNetCore.SignalR;
 
 namespace Portfolio.Api.Hubs;
 
-public class TestRunnerHub : Hub
-{
-
-}
+/// <summary>
+/// Server-to-client push-only hub
+/// </summary>
+public class TestRunnerHub : Hub { }

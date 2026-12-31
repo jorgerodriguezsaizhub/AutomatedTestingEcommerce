@@ -15,7 +15,6 @@ app.MapPost("/api/cart", (CartRequest cartRequest, IStockService stockService) =
     }
 
     return Results.Ok(new { message = "Product added to cart", cartRequest.ProductId, cartRequest.Amount });
-
 });
 
 app.MapPost("/api/login", (LoginRequest request) =>
@@ -33,6 +32,7 @@ app.MapPost("/api/login", (LoginRequest request) =>
 
 app.MapGet("/api/products", async (string? search, IStockService stockService, ChaosService chaosService) =>
 {
+    // 2.5s delay intentionally breaches the k6 threshold established
     if (chaosService.CurrentBug == BugTypes.SlowProducts) await Task.Delay(2500);
     if (chaosService.CurrentBug == BugTypes.EmptyProducts) return Results.Ok(new List<Product>());
 
@@ -45,7 +45,7 @@ app.MapPost("/api/checkout", (CheckoutRequest request, IPaymentGateway paymentSe
 {
     if (chaosService.CurrentBug == BugTypes.Checkout500) return Results.StatusCode(500);
     decimal total = 0;
-    if (request.Items.Length == 0)
+    if (request.Items is null || request.Items.Length == 0)
     {
         return Results.BadRequest(new { message = "Cart is empty" });
     }
@@ -115,11 +115,7 @@ app.MapPost("/api/chaos/{bugType}", (string bugType, HttpContext context, ChaosS
     return Results.Ok(new { activeBug = parsedBug.Value.ToString()});
 });
 
+app.Run();
 
-app.Run(
-
-
-);
-
-
+// Exposed as partial so it can be bootstraped in integration tests.
 public partial class Program { }

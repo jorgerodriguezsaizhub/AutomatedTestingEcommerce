@@ -5,7 +5,7 @@ on:
         - cron: '0 8 * * *'
     workflow_dispatch:
 concurrency:
-    group: e2e-healthcheck
+    group: daily-healthcheck
     cancel-in-progress: false
 jobs:
     healthcheck:
@@ -14,10 +14,12 @@ jobs:
             - name: Run E2E Typescript Tests
               working-directory: /mnt/storage-data/portfolio-qa
               run: docker compose run --rm e2e-ts
+              
             - name: Run E2E C# Tests
               if: always()
               working-directory: /mnt/storage-data/portfolio-qa
               run: docker compose run --rm e2e-cs
+              
             - name: Run k6 Smoke Test
               if: always()
               working-directory: /mnt/storage-data/portfolio-qa
