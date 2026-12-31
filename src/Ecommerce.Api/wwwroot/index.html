@@ -1,7 +1,10 @@
-<!DOCTYPE html> <html>  
-    <head><meta charset="UTF-8">
-    <title>Login Page</title>
-    <link rel="stylesheet" href="styles.css">
+<!DOCTYPE html> 
+<html lang="en">  
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Login Page</title>
+        <link rel="stylesheet" href="styles.css">
     </head>
     <body>
         <section class="card-container">
@@ -18,11 +21,10 @@
             <p id="login-message" data-testid="login-message"></p>
         </section>
 
-        
         <script>            
             const loginForm = document.getElementById("login-form");
             const loginText = document.getElementById("login-message");
-            loginForm.addEventListener("submit", async(event) =>{
+            loginForm.addEventListener("submit", async (event) =>{
                 event.preventDefault();
                 const usernameInput = document.getElementById("username-input");
                 const passwordInput = document.getElementById("password-input");
@@ -32,8 +34,8 @@
                     body: JSON.stringify({ userName: usernameInput.value, password: passwordInput.value})
                 });
                 if(response.ok){
-                    loginText.textContent = "Logged in!"
-                    window.location.href = "/catalogue.html"
+                    loginText.textContent = "Logged in!";
+                    window.location.href = "/catalogue.html";
                 }
                 else{
                     loginText.textContent = "Incorrect Credentials :(";

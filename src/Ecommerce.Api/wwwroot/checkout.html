@@ -1,6 +1,8 @@
-<!DOCTYPE html> <html>
+<!DOCTYPE html> 
+<html lang="en">
     <head>
         <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Checkout</title>
         <link rel="stylesheet" href="styles.css">
     </head>
@@ -25,9 +27,10 @@
             const productList = document.getElementById("product-list");
             const totalPrice = document.getElementById("total-price");
 
-            async function removeOne(productId){
+            function removeOne(productId){
                 const itemToRemove = cart.find(item => item.productId === productId);
-                if(itemToRemove.amount >1){
+                if (!itemToRemove) return;
+                if(itemToRemove.amount > 1){
                     itemToRemove.amount-=1;
                 }
                 else{
@@ -37,29 +40,27 @@
                 loadProducts();
             }
 
-            async function loadProducts() { 
-                productList.innerHTML = "";
-                total = 0;
-                totalPrice.textContent = "Total: ";
-
-                for(const product of cart){
-                    productList.innerHTML += `<div class="product-card" data-testid="product-card">
+            function loadProducts() { 
+                productList.innerHTML = cart.map(product => `
+                    <div class="product-card" data-testid="product-card">
                         <h3>${product.productName}</h3>
                         <img src="${product.productImg}" alt="${product.productName}">
-                        <p>Price: ${product.productPrice}€<hr>
-                            Amount: ${product.amount}<hr></p>
+                        <p>Price: ${product.productPrice}€</p>
+                        <hr>
+                        <p>Amount: ${product.amount}</p>
+                        <hr>
                         <button data-testid="remove-item-button" onclick="removeOne(${product.productId})">-1</button>
-                            </div>`
-                    total += product.productPrice * product.amount;
-                }
+                    </div>
+                `).join("");
 
-                totalPrice.innerText += total + "€";
+                total = cart.reduce((sum, product) => sum + product.productPrice * product.amount, 0);
+                totalPrice.textContent = `Total: ${total}€`;
             }
 
             checkoutButton.addEventListener("click", async() => {
                 const response = await fetch("/api/checkout", {
                     method: "POST",
-                    headers: {"Content-type": "application/json"},
+                    headers: {"Content-Type": "application/json"},
                     body: JSON.stringify({items: cart})
                 });
                 const checkoutMessage = document.getElementById("checkout-message");
@@ -74,16 +75,16 @@
             })
 
             const backToCatalogue = document.getElementById("back-to-catalogue");
-            backToCatalogue.addEventListener("click", async()=>{
+            backToCatalogue.addEventListener("click", ()=>{
                 window.location.href ="/catalogue.html";
             })
 
             const clearCart = document.getElementById("clear-cart");
-            clearCart.addEventListener("click", async()=>{
+            clearCart.addEventListener("click", ()=>{
                 cart=[];
                 localStorage.removeItem("cart");
                 total = 0;
-                totalPrice.innerHTML = "Total: ";
+                totalPrice.textContent = "Total: ";
                 loadProducts();
             })
 

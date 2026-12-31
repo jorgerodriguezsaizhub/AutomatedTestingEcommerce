@@ -1,70 +1,75 @@
-using System.Diagnostics;
-
+/// <summary>
+/// Thread-safe in-memory catalogue seeded with stock values for automated testing
+/// </summary>
 public class InMemoryStockService : IStockService
 {
-    Product product1 = new Product(1, "Amazing Product", 1000, 5, "/images/Amazing.jpg");
-    Product product2 = new Product(2, "Great Product", 100, 10, "/images/Great.jpg");
-    Product product3 = new Product(3, "Meh Product", 10, 50, "/images/Meh.jpg");
-    Product product4 = new Product(4, "Bad Product", 1, 500, "/images/Bad.jpg");
-    List<Product> products = new List<Product>();
+    // avoids 2 simultaneous http requests, guards stock mutation and resets against race conditions
+    private readonly Lock _syncLock = new();
+    private readonly List<Product> _products;
+
     public InMemoryStockService()
-    {        
-        products.Add(product1);
-        products.Add(product2);
-        products.Add(product3);
-        products.Add(product4);
+    {
+        _products =
+        [
+            new Product(1, "Amazing Product", 1000, 5, "/images/Amazing.jpg"),
+            new Product(2, "Great Product", 100, 10, "/images/Great.jpg"),
+            new Product(3, "Meh Product", 10, 50, "/images/Meh.jpg"),
+            new Product(4, "Bad Product", 1, 500, "/images/Bad.jpg")
+        ];
     }
     public List<Product> SearchProducts(string? searchQuery)
     {
-        if (string.IsNullOrWhiteSpace(searchQuery))
+        lock (_syncLock)
         {
-            return products;
-        }
-        else
-        {
-            return products.Where(p => p.Name.Contains(searchQuery, StringComparison.OrdinalIgnoreCase)).ToList();
+            if (string.IsNullOrWhiteSpace(searchQuery))
+            {
+                return _products.ToList();
+            }
+            return _products.Where(p => p.Name.Contains(searchQuery, StringComparison.OrdinalIgnoreCase)).ToList();
         }
     }
+
     public bool HasStock(int productId, int amount)
     {
-        Product? temp = products.FirstOrDefault(product => product.Id == productId);
         if (amount <= 0) return false;
-        if(temp != null)
+
+        lock (_syncLock)
         {
-            return temp.Stock >= amount;
-        }
-        else
-        {
-            Debug.Print("Product does not exist");
-            return false;
+            var product = _products.FirstOrDefault(p => p.Id == productId);
+            return product is not null && product.Stock >= amount;
         }
     }
+
     public bool ReduceStock(int productId, int amount)
     {
         if (amount <= 0) return false;
-        Product? temp = products.FirstOrDefault(product => product.Id == productId);
-        if (temp != null && temp.Stock >= amount)
+
+        lock (_syncLock)
         {
-            temp.Stock -= amount;
+            var product = _products.FirstOrDefault(p => p.Id == productId);
+            if (product is null || product.Stock < amount) return false;
+
+            product.Stock -= amount;
             return true;
-        }
-        else
-        {
-            return false;
         }
     }
 
     public Product? GetProductById(int productId)
     {
-        Product? temp = products.FirstOrDefault(product => product.Id == productId);
-        return temp;
+        lock (_syncLock)
+        {
+            return _products.FirstOrDefault(p => p.Id == productId);
+        }
     }
 
     public void ResetStock()
     {
-        product1.Stock = 5;
-        product2.Stock = 10;
-        product3.Stock = 50;
-        product4.Stock = 500;
+        lock (_syncLock)
+        {
+            _products[0].Stock = 5;
+            _products[1].Stock = 10;
+            _products[2].Stock = 50;
+            _products[3].Stock = 500;
+        }
     }
 }

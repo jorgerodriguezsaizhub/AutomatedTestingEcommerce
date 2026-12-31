@@ -1,3 +1,9 @@
+body{
+    font-family: sans-serif;
+    background-color: #f4f6f8;
+    margin: 0;
+}
+
 header{
     display: flex;
     justify-content: space-between;
@@ -5,12 +11,6 @@ header{
     padding: 15px 25px;
     background-color: #232f3e;
     color: white;
-}
-
-body{
-    font-family: sans-serif;
-    background-color: #f4f6f8;
-    margin: 0;
 }
 
 input{

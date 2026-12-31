@@ -1,6 +1,8 @@
-<!DOCTYPE html> <html>
+<!DOCTYPE html> 
+<html lang="en">
     <head>
         <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Catalogue</title>
         <link rel="stylesheet" href="styles.css">
     </head>
@@ -33,7 +35,7 @@
                 const response = await fetch("/api/cart", {
                     method: "POST",
                     headers: {"Content-Type": "application/json"},
-                    body: JSON.stringify({productId: productID, productPrice: productPrice, productImg: productImg, amount: newTotalAmount})
+                    body: JSON.stringify({productId: productID, amount: newTotalAmount})
                 });   
                 if(response.ok){
                     if(existing){
@@ -51,38 +53,38 @@
             }
 
             async function loadProducts(query = "") {
-                const response = await fetch(`/api/products?search=${query}`);
+                const response = await fetch(`/api/products?search=${encodeURIComponent(query)}`);
                 const products = await response.json(); 
                 const productList = document.getElementById("product-list");
-                productList.innerHTML = "";
-
-                for(const product of products){
-                    productList.innerHTML += `<div class="product-card" data-testid="product-card">
+                productList.innerHTML = products.map(product => `
+                    <div class="product-card" data-testid="product-card">
                         <h3>${product.name}</h3>
                         <img src="${product.imageUrl}" alt="${product.name}">
-                        <p>Price: ${product.price}€<hr>
-                            Stock: ${product.stock}<hr></p>
-                            <button data-testid="add-to-cart-button" onclick="addToCart(${product.id}, '${product.name}', ${product.price}, '${product.imageUrl}')">Add to Cart</button>
-                            </div>`
-                }
+                        <p>Price: ${product.price}€</p>
+                        <hr>
+                        <p>Stock: ${product.stock}</p>
+                        <hr>
+                        <button data-testid="add-to-cart-button" onclick="addToCart(${product.id}, '${product.name}', ${product.price}, '${product.imageUrl}')">Add to Cart</button>
+                    </div>
+                `).join("");
 
                 cartCount.textContent = cart.reduce((sum, product) => sum + product.amount, 0);
             }
 
             const searchQueryInput = document.getElementById("search-product-input");
             const searchBar = document.getElementById("search-bar");
-            searchBar.addEventListener("submit", async (event) =>{  
+            searchBar.addEventListener("submit", (event) =>{  
                 event.preventDefault();         
                 loadProducts(searchQueryInput.value)
             });
 
             const goToCheckout = document.getElementById("go-to-checkout-button");
-            goToCheckout.addEventListener("click", async () =>{
+            goToCheckout.addEventListener("click", () =>{
                 window.location.href = "/checkout.html";
             })
 
             const resetStoreButton = document.getElementById("reset-store");
-            resetStoreButton.addEventListener("click", async() =>{
+            resetStoreButton.addEventListener("click", () =>{
                 resetStore();                
             })
 
@@ -91,13 +93,14 @@
                     method: "POST",
                     headers: {"Content-Type": "application/json"}                    
                 });
+                if (!response.ok) return;
                 cart = [];
                 localStorage.removeItem("cart");
                 loadProducts();
             }
 
             const logOut = document.getElementById("log-out");
-            logOut.addEventListener("click", async () =>{
+            logOut.addEventListener("click", () =>{
                 window.location.href = "/index.html";
             })
 
@@ -108,5 +111,3 @@
     </body>       
 
 </html>        
-        
-        
