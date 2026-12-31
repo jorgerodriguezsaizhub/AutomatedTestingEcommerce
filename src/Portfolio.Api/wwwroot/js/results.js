@@ -1,4 +1,5 @@
 const k6Message = document.getElementById("k6-message");
+const k6Buttons = document.querySelectorAll(".k6-btn");
 let k6Chart = null;
 
 const kpiRequests = document.getElementById("kpi-requests");
@@ -13,7 +14,7 @@ async function loadK6Results(type) {
     const response = await fetch(`/api/results/k6/${type}`);
 
     if (response.status === 404) {
-        k6Message.textContent = "No results yet. Run a " + type + " test first."
+        k6Message.textContent = "No results yet. Run a " + type + " test first.";
         kpiRequests.textContent = "-";
         kpiErrors.textContent = "-";
         kpiLatency.textContent = "-";
@@ -50,10 +51,10 @@ async function loadK6Results(type) {
     }
 }
 
-document.querySelectorAll(".k6-btn").forEach(btn => {
+k6Buttons.forEach(btn => {
     btn.addEventListener("click", () => {
         currentK6Type = btn.dataset.k6
-        document.querySelectorAll(".k6-btn").forEach(b => {
+        k6Buttons.forEach(b => {
             b.classList.toggle("active", b.dataset.k6 === currentK6Type);
         });
 

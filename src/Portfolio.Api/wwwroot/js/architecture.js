@@ -4,8 +4,8 @@ const archRole = document.getElementById("arch-role");
 const archHighlights = document.getElementById("arch-highlights");
 const archTags = document.getElementById("arch-tags");
 const archNodes = document.querySelectorAll(".arch-node");
-const subtabBtn = document.querySelectorAll(".subtab-btn");
-const subtabPanel = document.querySelectorAll(".subtab-panel");
+const subtabButtons = document.querySelectorAll(".subtab-btn");
+const subtabPanels = document.querySelectorAll(".subtab-panel");
 
 let selectedNode = null;
 
@@ -109,17 +109,17 @@ const archDetails = {
     },
 };
 
-subtabBtn.forEach(btn => {
+subtabButtons.forEach(btn => {
     btn.addEventListener("click", () => {
         const target = btn.dataset.subtab;
-        subtabBtn.forEach(b => {
+        subtabButtons.forEach(b => {
             b.classList.toggle("active", b.dataset.subtab === target);
             
         });
-        subtabPanel.forEach(p => {
+        subtabPanels.forEach(p => {
             p.classList.toggle("active", p.id === target);
         });
-
+        // Force Monaco Editor to recalculate its layout when switching from a hidden tab.
         window.dispatchEvent(new Event("resize"));
     });
 });

@@ -10,6 +10,7 @@ builder.Services.AddSingleton<TestReportService>();
 builder.Services.AddHttpClient();
 
 var playwrightReportPath = "/mnt/storage-data/portfolio-qa/tests/E2ETests/E2E-ts/playwright-report";
+// Ensure the report directory exists
 Directory.CreateDirectory(playwrightReportPath);
 
 var app = builder.Build();

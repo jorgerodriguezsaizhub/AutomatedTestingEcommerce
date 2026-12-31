@@ -2,6 +2,8 @@ let editor = null;
 let currentFlow = "login";
 let currentLang = "ts";
 const languageButtons = document.querySelectorAll(".lang-btn");
+const flowButtons = document.querySelectorAll(".flow-btn");
+const fileNameSpan = document.getElementById("filename");
 
 require.config({ paths: { vs: "https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.52.2/min/vs" } });
 require(["vs/editor/editor.main"], () => {
@@ -19,8 +21,10 @@ async function loadCode() {
     if (editor == null) return;
 
     const response = await fetch(`/api/code/${currentFlow}/${currentLang}`);
+    if (!response.ok) return;
+
     const data = await response.json();
-    document.getElementById("filename").textContent = data.fileName;
+    fileNameSpan.textContent = data.fileName;
 
     let monacoLang = "";
     switch (currentLang) {
@@ -38,12 +42,12 @@ async function loadCode() {
     monaco.editor.setModelLanguage(editor.getModel(), monacoLang);
 }
 
-document.querySelectorAll(".flow-btn").forEach(btn => {
+flowButtons.forEach(btn => {
     btn.addEventListener("click", () => {
         currentFlow = btn.dataset.flow;
-        document.querySelectorAll(".flow-btn").forEach(b => {
+        flowButtons.forEach(b => {
             b.classList.toggle("active", b.dataset.flow === currentFlow);
-        })
+        });
         
         const allowedLanguages = btn.dataset.availablelangs.split(",");
         updateLanguageButtons(allowedLanguages);
@@ -52,12 +56,12 @@ document.querySelectorAll(".flow-btn").forEach(btn => {
     })
 });
 
-document.querySelectorAll(".lang-btn").forEach(btn => {
+languageButtons.forEach(btn => {
     btn.addEventListener("click", () => {
         currentLang = btn.dataset.lang;
-        document.querySelectorAll(".lang-btn").forEach(b => {
+        languageButtons.forEach(b => {
             b.classList.toggle("active", b.dataset.lang === currentLang);
-        })
+        });
 
         loadCode();
     })

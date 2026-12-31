@@ -15,10 +15,11 @@ connection.on("ReceiveLog", (line) => {
 connection.on("ReceiveStatus", (status) => {
     if (status === "Running") liveConsole.textContent = "";
     setRunningState(status);
+    // Refresh k6 charts whenever s suite finishes
     if (status === "Passed" || status === "Failed") loadK6Results(currentK6Type);
 });
 
-connection.start();
+connection.start().catch(err => console.error("SignalR connection failed:", err));
 
 testSuiteButtons.forEach(btn => {
     btn.addEventListener("click", async () => {
@@ -32,14 +33,20 @@ testSuiteButtons.forEach(btn => {
         }
 
         const response = await fetch(url, {
-            method: "POST"            
+            method: "POST"
         });
 
         if (response.status === 409) {
-            liveConsole.textContent += "\n" + "Error 409 Conflict";
+            liveConsole.textContent += "\nError 409: A test suite is already running.\n";
+        }
+        else if (response.status === 429) {
+            liveConsole.textContent += "\nError 429: Rate limit reached. Please wait a moment.\n";
+        }
+        else if (!response.ok) {
+            liveConsole.textContent += `\nError ${response.status}: Could not start test suite.\n`;
         }
     });
-})
+});
 
 function setRunningState(status) {
     currentStatusSpan.textContent = status;
@@ -57,6 +64,7 @@ function setRunningState(status) {
     if (isRunning) lastReportBtn.disabled = true;
 }
 
+// Sync UI in case another visitor already triggered a test run
 async function checkInitialStatus() {
     const response = await fetch("/api/runner/status");
     const data = await response.json();
@@ -65,6 +73,6 @@ async function checkInitialStatus() {
 
 lastReportBtn.addEventListener("click", () => {
     window.open("/reports/e2e-ts/index.html", "_blank", "noopener,noreferrer");
-})
+});
 
 checkInitialStatus();

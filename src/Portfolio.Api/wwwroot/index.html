@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
     <head>
         <meta charset="UTF-8">
         <title>Portfolio - Jorge Rodriguez</title>
         <meta name="description" content="Interactive QA Automation &amp; Chaos Engineering platform self-hosted on Proxmox. Run Playwright (TS &amp; C#), xUnit, and k6 suites live with real-time SignalR logs.">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
         <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 
@@ -192,11 +193,11 @@
                         <option value="slow-products">Slow loading Products</option>
                         <option value="empty-products">Empty Products</option>
                     </select>
-                <button id="unit-test-button" class="suite-btn" data-suite="unit-tests">Unit & Integration Test</button>
-                <button id="e2e-ts-test-button" class="suite-btn" data-suite="e2e-ts">E2E TS Test</button>
-                <button id="e2e-cs-test-button" class="suite-btn" data-suite="e2e-cs">E2E CS Test</button>
-                <button id="smoke-test-button" class="suite-btn" data-suite="smoke">Performance - k6 Smoke Test</button>
-                <button id="spike-test-button" class="suite-btn" data-suite="spike">Performance - k6 Spike Test</button>
+                    <button id="unit-test-button" class="suite-btn" data-suite="unit-tests">Unit & Integration Test</button>
+                    <button id="e2e-ts-test-button" class="suite-btn" data-suite="e2e-ts">E2E TS Test</button>
+                    <button id="e2e-cs-test-button" class="suite-btn" data-suite="e2e-cs">E2E CS Test</button>
+                    <button id="smoke-test-button" class="suite-btn" data-suite="smoke">Performance - k6 Smoke Test</button>
+                    <button id="spike-test-button" class="suite-btn" data-suite="spike">Performance - k6 Spike Test</button>
                 </aside>
                 <div class="runner-main">
                     <div class="runner-main-top">
@@ -212,7 +213,9 @@
         </section>
         <section id="test-results" class="page-section">
             <div class="e2e-results">
-                <div>Disclaimer: since Playwright in C# does not generate a report I cannot show here the results.</div>
+                <p class="report-note">
+                    Note: Playwright's built-in HTML Reporter is native to the TypeScript/Node.js runner; C# E2E results are streamed live in the runner console and validated via CI/CD.
+                </p>
                 <div id="e2e-ts-report">
                     <a href="/reports/e2e-ts/index.html" target="_blank" rel="noopener noreferrer">Open Playwright Report</a>
                 </div>
