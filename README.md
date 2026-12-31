@@ -37,5 +37,5 @@ flowchart TD
     Internal --> Storage
 
     style Proxmox fill:transparent,stroke:#58a6ff,stroke-width:2px,stroke-dasharray: 5 5
-    style Internal fill:rgba(210,153,34,0.06),stroke:#d29922,stroke-width:2px,stroke-dasharray: 5 5
-    ```
+    style Internal fill:#d2992215,stroke:#d29922,stroke-width:2px,stroke-dasharray: 5 5
+```
