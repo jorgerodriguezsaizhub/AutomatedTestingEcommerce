@@ -6,7 +6,7 @@
 [![Live Demo](https://img.shields.io/badge/Live_Demo-portfolio.jorlon.es-2f81f7?style=for-the-badge)](https://portfolio.jorlon.es/)
 [![Target App](https://img.shields.io/badge/Target_App-fakeshop.jorlon.es-3fb950?style=for-the-badge)](https://fakeshop.jorlon.es/)
 
-An interactive **QA Automation & Chaos Engineering platform** self-hosted on Proxmox, pairing a real-time testing dashboard with a containerized target e-commerce application. Visitors can trigger live test suites inside ephemeral Docker containers, inject controlled backend faults on demand, and inspect real-time logs, Playwright reports, and k6 performance charts directly from the browser. The project demonstrates full-stack test coverage (unit, integration, dual E2E in TypeScript & C#, and performance testing) backed by zero-trust network isolation, automated CI/CD, and daily synthetic healthchecks.
+An interactive **QA Automation platform** self-hosted on Proxmox, pairing a real-time testing dashboard with a containerized target e-commerce application. Visitors can trigger live test suites inside ephemeral Docker containers, inject controlled backend faults on demand, and inspect real-time logs, Playwright reports, and k6 performance charts directly from the browser. The project demonstrates full-stack test coverage (unit, integration, E2E in TypeScript & C#, and performance testing) backed by zero-trust network isolation, automated CI/CD, and daily synthetic healthchecks.
 
 ## Demo
 
@@ -44,19 +44,19 @@ flowchart TD
 
 | Layer | Tools & Stack | Scope | Execution |
 | :--- | :--- | :--- | :--- |
-| **Unit & Integration** | `xUnit`, `Moq`, `FluentAssertions`, `WebApplicationFactory` | Business logic (`InMemoryStockService`, `DummyPaymentGateway`) and full API endpoint validation with mocked payment failures and isolated in-memory state | `docker compose run --rm unit-tests` |
-| **E2E (TypeScript)** | `Playwright` (Node.js), Page Object Model | End-to-end user journeys (login, search, catalogue, cart, checkout) with interactive HTML reports and failure traces | `docker compose run --rm e2e-ts` |
+| **Unit & Integration** | `xUnit`, `Moq`, `FluentAssertions`, `WebApplicationFactory` | Business logic and full API endpoint validation with mocked payment failures and isolated in-memory state | `docker compose run --rm unit-tests` |
+| **E2E (TypeScript)** | `Playwright`, Page Object Model | End-to-end user journeys (login, search, catalogue, cart, checkout) with interactive HTML reports and failure traces | `docker compose run --rm e2e-ts` |
 | **E2E (C# / .NET)** | `Playwright for .NET`, `.NET 10` | Cross-ecosystem E2E parity validating the same critical flows within the .NET stack using a mounted offline NuGet cache | `docker compose run --rm e2e-cs` |
-| **Performance** | `k6` (JavaScript) | Smoke test (2 VUs, `p95 < 200ms`, `<1%` errors) and Spike test (50 VUs, `p95 < 500ms`, `<5%` errors) exporting JSON metrics for Chart.js | `docker compose run --rm k6 run /k6-tests/smoke-test.js` `docker compose run --rm k6 run /k6-tests/spike-test.js` |
+| **Performance** | `k6` (JavaScript) | Smoke test (2 VUs, `p95 < 200ms`, `<1%` errors) and Spike test (50 VUs, `p95 < 500ms`, `<5%` errors) exporting JSON metrics for Chart.js | `docker compose run --rm k6 run /k6-tests/smoke-test.js` <br/><br/> `docker compose run --rm k6 run /k6-tests/spike-test.js` |
 | **Infra & CI/CD** | `.NET 10`, `SignalR`, `Docker Compose`, `Proxmox`, `Cloudflare Tunnel`, `GitHub Actions` | Ephemeral container orchestration, real-time log streaming, automated deployments, and daily synthetic healthchecks | Self-hosted runner (`proxmox`) |
 
 ## Engineering Highlights
 
-- **Zero-Trust Network Isolation:** The target store and test runners communicate exclusively over `qa-internal-net` (`internal: true`), blocking outbound internet access and isolating the host LAN. Public ingress is handled via `cloudflared` (Cloudflare Tunnel) with edge rate limiting and zero exposed router ports.
-- **Ephemeral & Hardened Test Runners:** Suites launch on demand as short-lived containers orchestrated through `docker.sock`, running as a non-root user (`1000:1000`) with `shm_size: "1gb"` allocated to prevent Chromium shared-memory crashes in headless mode.
-- **Controlled Chaos Engineering:** Fault-injection endpoints (`checkout-500`, `slow-products`, `empty-products`) are gated behind an `X-Chaos-Key` header. Every execution wraps test runs in a `finally` block that automatically restores the store to a healthy state, even on crashes or failed assertions.
-- **Concurrency Control & Real-Time Observability:** Incoming test requests are serialized with `SemaphoreSlim` to prevent state collisions on the shared target store, while container stdout/stderr streams live to the browser over **SignalR** WebSockets.
-- **Automated CI/CD & Synthetic Monitoring:** A self-hosted GitHub Actions runner (`systemd`) on Proxmox drives automated builds, deployments, and daily scheduled healthchecks, paired with `Cache-Control: no-cache` and `ETag` revalidation to avoid stale frontend assets behind Cloudflare.
+- **Zero-Trust Network Isolation:** The target store and test runners communicate exclusively over an internal net (`qa-internal-net`), blocking outbound internet access and isolating the host LAN. Public ingress is handled via Cloudflare Tunnel with edge rate limiting and zero exposed router ports.
+- **Ephemeral & Hardened Test Runners:** Suites launch on demand as short-lived containers orchestrated through `docker.sock`, running as a non-root user with `shm_size: "1gb"` allocated to prevent Chromium shared-memory crashes in headless mode.
+- **Controlled Chaos Engineering:** Fault-injection endpoints are gated behind an `X-Chaos-Key` header. Every execution wraps test runs in a `finally` block that automatically restores the store to a healthy state, even on crashes or failed assertions.
+- **Intentional Shared-Instance Trade-Off & Concurrency Control:** Spinning up isolated target stacks per visitor would add unnecessary orchestration complexity and risk exhausting RAM/CPU on a single Proxmox host. Instead, the platform deliberately uses a single shared target store, serializing incoming test runs with `SemaphoreSlim` (paired with automatic state resets) to prevent collisions while streaming container stdout/stderr live to the browser via **SignalR** WebSockets.
+- **Automated CI/CD & Synthetic Monitoring:** A self-hosted GitHub Actions runner on Proxmox drives automated builds, deployments, and daily scheduled healthchecks.
 
 
 ## Repository Structure
@@ -75,7 +75,7 @@ AutomatedTestingEcommerce/
 ├── tests/
 │   ├── E2ETests/
 │   │   ├── E2E-csharp/              # Playwright for .NET E2E suite with POM
-│   │   └── E2E-ts/                  # Playwright for Typescript suite with Page Object Model
+│   │   └── E2E-ts/                  # Playwright for TypeScript suite with Page Object Model
 │   ├── Ecommerce.Tests/
 │   │   ├── IntegrationTests/        # API endpoint validation (WebApplicationFactory)
 │   │   └── UnitTests/               # Business logic tests (xUnit, Moq, FluentAssertions)
@@ -91,6 +91,7 @@ AutomatedTestingEcommerce/
 
 - [Docker](https://docs.docker.com/get-docker/) & Docker Compose v2
 - Git
+- *(Optional)* [.NET 10 SDK](https://dotnet.microsoft.com/) & [Node.js](https://nodejs.org/) — only required for local development outside Docker or pre-restoring `npm`/`NuGet` dependencies before running offline E2E suites.
 
 ### Setup & Launch
 
@@ -111,6 +112,7 @@ AutomatedTestingEcommerce/
    ```bash
    docker compose up -d --build ecommerce portfolio-api
    ```
+   *(Note: `docker-compose.yml` uses `expose: "8080"` without binding host ports for Cloudflare Tunnel ingress. To access the dashboard at `http://localhost:8080` locally without a tunnel, map `ports: ["8080:8080"]` for `portfolio-api` in a `docker-compose.override.yml` file.)*
 
 4. **Run individual test suites on demand:**
    ```bash
