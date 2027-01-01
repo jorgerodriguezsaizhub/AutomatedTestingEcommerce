@@ -96,7 +96,7 @@ AutomatedTestingEcommerce/
 
 1. **Clone the repository:**
    ```bash
-   git clone [https://github.com/jorgerodriguezsaizhub/AutomatedTestingEcommerce.git](https://github.com/jorgerodriguezsaizhub/AutomatedTestingEcommerce.git)
+   git clone https://github.com/jorgerodriguezsaizhub/AutomatedTestingEcommerce.git
    cd AutomatedTestingEcommerce
    ```
 
@@ -127,7 +127,7 @@ AutomatedTestingEcommerce/
    docker compose run --rm k6 run /k6-tests/smoke-test.js
 
    # Spike test (k6)
-   docker compose run --rm k6 run /k6-tests/smoke-test.js
+   docker compose run --rm k6 run /k6-tests/spike-test.js
    ```
 
 ## Author
