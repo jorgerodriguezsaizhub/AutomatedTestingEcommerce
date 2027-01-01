@@ -16,6 +16,10 @@
         <meta property="og:image:width" content="1200">
         <meta property="og:image:height" content="630">
 
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="/css/styles.css">
         <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.7/signalr.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -25,7 +29,10 @@
     <body>
         <header>
             <div class="header-top">
-                <span class="header-title">Portfolio - Jorge Rodríguez</span>
+                <div class="header-brand">
+                    <img src="/assets/favicon.svg" alt="JR" class="header-logo">
+                    <span class="header-title">Portfolio - Jorge Rodríguez Saiz</span>
+                </div>
                 <div class="header-badges">
                     <a href="https://github.com/jorgerodriguezsaizhub/AutomatedTestingEcommerce/actions/workflows/ci-cd.yml" target="_blank" rel="noopener noreferrer">
                         <img src="https://github.com/jorgerodriguezsaizhub/AutomatedTestingEcommerce/actions/workflows/ci-cd.yml/badge.svg" alt="CI/CD Pipeline Status">
@@ -35,22 +42,26 @@
                     </a>
                 </div>
             </div>
-            <hr>
             <div id="navigation-bar">
                 <button class="nav-btn active" data-target="home">Home</button>
                 <button class="nav-btn" data-target="how-it-works">How It Works</button>
                 <button class="nav-btn" data-target="launch-tests">Launch Tests</button>
                 <button class="nav-btn" data-target="test-results">Test Results</button>
                 <button class="nav-btn" data-target="cv-and-contact">CV and Contact</button>
-                <a href="https://fakeshop.jorlon.es" target="_blank" rel="noopener noreferrer">Fake Shop</a>
+                <a href="https://fakeshop.jorlon.es" target="_blank" rel="noopener noreferrer" class="nav-external">Fake Shop</a>
             </div>
         </header>
 
         <section id="home" class="page-section active">
-            <h1>Jorge Rodríguez Saiz - Senior Technical QA | Test Automation & SDET</h1>
-            <p>Technical QA Engineer with 5+ years of experience in AAA software environments, combining deep QA methodology with hands-on software development in .NET and C#. Experienced in building internal testing tools, validating complex pipelines, and leading feature quality across international teams. Specialized in full-stack test automation (Playwright in TypeScript & C#, xUnit, k6) and containerized CI/CD infrastructures.</p>
-            <button class="cta-btn" data-target="how-it-works">Explore Architecture & Code</button>
-            <button class="cta-btn" data-target="launch-tests">Try Live Test Runner</button>
+            <div class="hero">
+                <span class="hero-eyebrow">Self-Hosted Proxmox QA Lab</span>
+                <h1>Jorge Rodríguez Saiz - Technical QA | Test Automation & SDET</h1>
+                <p>Technical QA Engineer with 5+ years of experience in AAA software environments, combining deep QA methodology with hands-on software development in .NET and C#. Experienced in building internal testing tools, validating complex pipelines, and leading feature quality across international teams. Specialized in full-stack test automation (Playwright in TypeScript & C#, xUnit, k6) and containerized CI/CD infrastructures.</p>
+                <div class="hero-actions">
+                    <button class="cta-btn" data-target="how-it-works">Explore Architecture & Code</button>
+                    <button class="cta-btn cta-primary" data-target="launch-tests">Try Live Test Runner</button>
+                </div>
+            </div>
 
             <div class="feature-grid">
                 <div class="feature-card">
