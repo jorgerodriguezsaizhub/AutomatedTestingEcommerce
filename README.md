@@ -47,7 +47,7 @@ flowchart TD
 | **Unit & Integration** | `xUnit`, `Moq`, `FluentAssertions`, `WebApplicationFactory` | Business logic (`InMemoryStockService`, `DummyPaymentGateway`) and full API endpoint validation with mocked payment failures and isolated in-memory state | `docker compose run --rm unit-tests` |
 | **E2E (TypeScript)** | `Playwright` (Node.js), Page Object Model | End-to-end user journeys (login, search, catalogue, cart, checkout) with interactive HTML reports and failure traces | `docker compose run --rm e2e-ts` |
 | **E2E (C# / .NET)** | `Playwright for .NET`, `.NET 10` | Cross-ecosystem E2E parity validating the same critical flows within the .NET stack using a mounted offline NuGet cache | `docker compose run --rm e2e-cs` |
-| **Performance** | `k6` (JavaScript) | Smoke test (2 VUs, `p95 < 200ms`, `<1%` errors) and Spike test (50 VUs, `p95 < 500ms`, `<5%` errors) exporting JSON metrics for Chart.js | `docker compose run --rm k6` |
+| **Performance** | `k6` (JavaScript) | Smoke test (2 VUs, `p95 < 200ms`, `<1%` errors) and Spike test (50 VUs, `p95 < 500ms`, `<5%` errors) exporting JSON metrics for Chart.js | `docker compose run --rm k6 run /k6-tests/smoke-test.js` `docker compose run --rm k6 run /k6-tests/spike-test.js` |
 | **Infra & CI/CD** | `.NET 10`, `SignalR`, `Docker Compose`, `Proxmox`, `Cloudflare Tunnel`, `GitHub Actions` | Ephemeral container orchestration, real-time log streaming, automated deployments, and daily synthetic healthchecks | Self-hosted runner (`proxmox`) |
 
 ## Engineering Highlights
@@ -57,3 +57,80 @@ flowchart TD
 - **Controlled Chaos Engineering:** Fault-injection endpoints (`checkout-500`, `slow-products`, `empty-products`) are gated behind an `X-Chaos-Key` header. Every execution wraps test runs in a `finally` block that automatically restores the store to a healthy state, even on crashes or failed assertions.
 - **Concurrency Control & Real-Time Observability:** Incoming test requests are serialized with `SemaphoreSlim` to prevent state collisions on the shared target store, while container stdout/stderr streams live to the browser over **SignalR** WebSockets.
 - **Automated CI/CD & Synthetic Monitoring:** A self-hosted GitHub Actions runner (`systemd`) on Proxmox drives automated builds, deployments, and daily scheduled healthchecks, paired with `Cache-Control: no-cache` and `ETag` revalidation to avoid stale frontend assets behind Cloudflare.
+
+
+## Repository Structure
+
+```text
+AutomatedTestingEcommerce/
+├── .github/
+│   └── workflows/
+│       ├── ci-cd.yml                # Build, deploy, and automated test pipeline
+│       └── healthchecks.yml         # Scheduled daily checks
+├── docs/
+│   └── gifs/                        # Demo GIFs and visual assets
+├── src/
+│   ├── Ecommerce.Api/               # Target Fake Shop app + Chaos API endpoints
+│   └── Portfolio.Api/               # .NET 10 dashboard backend, SignalR hub & Vanilla JS UI
+├── tests/
+│   ├── E2ETests/
+│   │   ├── E2E-csharp/              # Playwright for .NET E2E suite with POM
+│   │   └── E2E-ts/                  # Playwright for Typescript suite with Page Object Model
+│   ├── Ecommerce.Tests/
+│   │   ├── IntegrationTests/        # API endpoint validation (WebApplicationFactory)
+│   │   └── UnitTests/               # Business logic tests (xUnit, Moq, FluentAssertions)
+│   └── Performance/                 # k6 smoke and spike test scripts
+├── .env.example                     # Environment variables template
+├── docker-compose.yml               # Multi-container orchestration & qa-internal-net
+└── PortfolioQA.slnx                 # .NET solution file
+```
+
+## Running Locally
+
+### Prerequisites
+
+- [Docker](https://docs.docker.com/get-docker/) & Docker Compose v2
+- Git
+
+### Setup & Launch
+
+1. **Clone the repository:**
+   ```bash
+   git clone [https://github.com/jorgerodriguezsaizhub/AutomatedTestingEcommerce.git](https://github.com/jorgerodriguezsaizhub/AutomatedTestingEcommerce.git)
+   cd AutomatedTestingEcommerce
+   ```
+
+2. **Configure environment variables:**
+   Create a `.env` file in the project root with your local Chaos API key:
+   ```env
+   CHAOS_SECRET_KEY=your-local-secret-key
+   ```
+   *(Note: `CLOUDFLARE_TUNNEL_TOKEN` is only required for production ingress via `cloudflared`.)*
+
+3. **Start the platform:**
+   ```bash
+   docker compose up -d --build ecommerce portfolio-api
+   ```
+
+4. **Run individual test suites on demand:**
+   ```bash
+   # Unit & Integration tests
+   docker compose run --rm unit-tests
+
+   # E2E tests (TypeScript)
+   docker compose run --rm e2e-ts
+
+   # E2E tests (C# / .NET)
+   docker compose run --rm e2e-cs
+
+   # Smoke test (k6)
+   docker compose run --rm k6 run /k6-tests/smoke-test.js
+
+   # Spike test (k6)
+   docker compose run --rm k6 run /k6-tests/smoke-test.js
+   ```
+
+## Author
+
+**Jorge Rodríguez Saiz** — Technical QA Engineer | Test Automation & SDET  
+[Live Portfolio](https://portfolio.jorlon.es/) · [LinkedIn](https://linkedin.com/in/jorge-rodriguez-saiz/) · [Email](mailto:jorge.rodriguez.saiz@gmail.com)
