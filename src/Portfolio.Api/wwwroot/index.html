@@ -251,11 +251,36 @@
         </section>
         <section id="test-results" class="page-section">
             <div class="e2e-results">
-                <p class="report-note">
-                    Note: Playwright's built-in HTML Reporter is native to the TypeScript/Node.js runner; C# E2E results are streamed live in the runner console and validated via CI/CD.
-                </p>
-                <div id="e2e-ts-report">
-                    <a href="/reports/e2e-ts/index.html" target="_blank" rel="noopener noreferrer">Open Playwright Report</a>
+                <div class="e2e-header">
+                    <div>
+                        <span class="e2e-badge" id="e2e-status-badge">Playwright HTML Reporter</span>
+                        <h2>End-to-End Execution Report</h2>
+                        <p class="report-note">
+                            Note: Playwright's built-in HTML Reporter is native to the TypeScript/Node.js runner; C# E2E results are streamed live in the runner console and validated via CI/CD.
+                        </p>
+                    </div>
+                    <div id="e2e-ts-report">
+                        <a href="/reports/e2e-ts/index.html" target="_blank" rel="noopener noreferrer" class="cta-btn cta-primary">Open Playwright Report ↗</a>
+                    </div>
+                </div>
+
+                <p id="e2e-message"></p>
+
+                <div id="e2e-summary" class="e2e-summary" hidden>
+                    <div class="e2e-stats-row">
+                        <div class="e2e-counts">
+                            <span class="e2e-pill pill-passed" id="e2e-passed">0 Passed</span>
+                            <span class="e2e-pill pill-failed" id="e2e-failed">0 Failed</span>
+                            <span class="e2e-meta" id="e2e-duration">0.0s</span>
+                        </div>
+                        <span class="e2e-rate" id="e2e-pass-rate">0%</span>
+                    </div>
+
+                    <div class="e2e-bar">
+                        <div id="e2e-bar-fill"></div>
+                    </div>
+
+                    <div id="e2e-specs-grid" class="e2e-specs-grid"></div>
                 </div>
             </div>
             

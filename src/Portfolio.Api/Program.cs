@@ -84,4 +84,10 @@ app.MapGet("/api/results/k6/{testType}", async (string testType, TestReportServi
     }
 });
 
+app.MapGet("/api/results/e2e-ts", async (TestReportService reportService) =>
+{
+    var summary = await reportService.GetE2ESummaryAsync();
+    return summary is null ? Results.NotFound() : Results.Ok(summary);
+});
+
 app.Run();

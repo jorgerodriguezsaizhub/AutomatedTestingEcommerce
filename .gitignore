@@ -4,6 +4,7 @@ obj/
 .vs/
 node_modules/
 playwright-report/
+playwright-results.json
 test-results/
 blob-report/
 tests/Performance/*-summary.json
