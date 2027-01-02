@@ -154,7 +154,7 @@ header{
     transform: translateY(-2px);
 }
 
-.flow-btn, .lang-btn, .k6-btn, #reload-btn, #last-report-button, .arch-node, .cta-btn{
+.flow-btn, .lang-btn, .suite-btn, .k6-btn, #reload-btn, #last-report-button, .arch-node, .cta-btn{
     background-color: var(--bg-elevated); 
     color: var(--text-primary); 
     border: 1px solid var(--border);
@@ -280,22 +280,6 @@ header{
     text-transform: uppercase;
     letter-spacing: 0.05em;
     color: var(--text-secondary);
-}
-
-.status-idle{
-    color: white;
-}
-
-.status-running{
-    color: #d29922;
-}
-
-.status-passed{
-    color: #3fb950;
-}
-
-.status-failed{
-    color: #f85149;
 }
 
 .runner-main {
