@@ -92,25 +92,38 @@
         </section>
         <section id="how-it-works" class="page-section">
             <div id="subtab-bar">
-                <button class="subtab-btn active" data-subtab="arch-view">System Architecture</button>
-                <button class="subtab-btn" data-subtab="tests-view">Test Suites</button>
+                <button class="subtab-btn active" data-subtab="arch-view">
+                    <div class="subtab-head">
+                        <span class="subtab-title">System Architecture</span>
+                    </div>
+                    <span class="subtab-desc">Interactive Proxmox topology, zero-trust network &amp; CI/CD lanes</span>
+                </button>
+                <button class="subtab-btn" data-subtab="tests-view">
+                    <div class="subtab-head">
+                        <span class="subtab-title">Test Suites &amp; Code</span>
+                        <span class="subtab-badge">9 Suites</span>
+                    </div>
+                    <span class="subtab-desc">Inspect live xUnit, Playwright (TS &amp; C#) and k6 code in Monaco</span>
+                </button>
             </div>
             <div id="arch-view" class="subtab-panel active">
                 <div class="arch-diagram">
                     <div class="arch-lanes">
                         <div class="arch-lane">
-                            <div class="arch-row">
+                            <div class="arch-row arch-row-top">
                                 <button class="arch-node" data-node="browser">
                                     <strong>Browser</strong>
                                     <span>HTTPS / WebSockets</span>
                                 </button>
-                                <span class="arch-arrow">→</span>
-                                <button class="arch-node" data-node="cloudflare">
-                                    <strong>Cloudflare Tunnel</strong>
-                                    <span>cloudflared + Rate Limit</span>
-                                </button>
+                                <span class="arch-arrow arch-arrow-inline">→</span>
+                                <div class="arch-lane">
+                                    <button class="arch-node" data-node="cloudflare">
+                                        <strong>Cloudflare Tunnel</strong>
+                                        <span>cloudflared + Rate Limit</span>
+                                    </button>
+                                    <span class="arch-arrow">↓</span>
+                                </div>
                             </div>
-                            <span class="arch-arrow">↓</span>
                         </div>                    
 
                         <div class="arch-lane">
