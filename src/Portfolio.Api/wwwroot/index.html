@@ -284,27 +284,68 @@
                 </div>
             </div>
             
-            <div id="k6-reports">
-                <button class="k6-btn active" data-k6="smoke">Smoke Test Results</button>
-                <button class="k6-btn" data-k6="spike">Spike Test Results</button>
-                <button id="reload-btn">Reload</button>
+            <div id="k6-reports" class="k6-panel">
+                <div class="k6-toolbar">
+                    <div class="k6-tabs">
+                        <button class="k6-btn active" data-k6="smoke">Smoke Test Results</button>
+                        <button class="k6-btn" data-k6="spike">Spike Test Results</button>
+                    </div>
+                    <button id="reload-btn">↻ Reload</button>
+                </div>
+
                 <div class="kpi-grid">
                     <div class="kpi-card">
                         <h3>Total Requests</h3>
-                        <span id="kpi-requests"></span>
+                        <span id="kpi-requests" class="kpi-value">-</span>
+                    </div>
+                    <div class="kpi-card">
+                        <h3>Throughput</h3>
+                        <span id="kpi-rps" class="kpi-value">-</span>
                     </div>
                     <div class="kpi-card">
                         <h3>Error Rate %</h3>
-                        <span id="kpi-errors"></span>
+                        <span id="kpi-errors" class="kpi-value">-</span>
                     </div>
                     <div class="kpi-card">
                         <h3>P95 Latency</h3>
-                        <span id="kpi-latency"></span>
+                        <span id="kpi-latency" class="kpi-value">-</span>
                     </div>
                 </div>
+
                 <p id="k6-message"></p>
-                <div class="chart-container">
-                    <canvas id="k6-chart"></canvas>
+
+                <div id="k6-charts-wrapper" class="k6-charts-wrapper">
+                    <div class="chart-card chart-card-wide">
+                        <div class="chart-card-head">
+                            <h4>HTTP Request Duration Breakdown (ms)</h4>
+                            <span class="chart-tag">Percentiles</span>
+                        </div>
+                        <div class="chart-box chart-box-tall">
+                            <canvas id="k6-chart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="k6-charts-secondary">
+                        <div class="chart-card">
+                            <div class="chart-card-head">
+                                <h4>Request Reliability</h4>
+                                <span class="chart-tag">OK vs Failed</span>
+                            </div>
+                            <div class="chart-box">
+                                <canvas id="k6-reliability-chart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="chart-card">
+                            <div class="chart-card-head">
+                                <h4>HTTP Request Phases — Avg (ms)</h4>
+                                <span class="chart-tag">Network Breakdown</span>
+                            </div>
+                            <div class="chart-box">
+                                <canvas id="k6-phases-chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>

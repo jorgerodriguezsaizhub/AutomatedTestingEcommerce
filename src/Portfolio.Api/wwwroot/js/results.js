@@ -9,16 +9,23 @@ const e2eBarFill = document.getElementById("e2e-bar-fill");
 const e2eSpecsGrid = document.getElementById("e2e-specs-grid");
 
 const k6Message = document.getElementById("k6-message");
+const k6ChartsWrapper = document.getElementById("k6-charts-wrapper");
 const k6Buttons = document.querySelectorAll(".k6-btn");
-let k6Chart = null;
+const reloadButton = document.getElementById("reload-btn");
 
 const kpiRequests = document.getElementById("kpi-requests");
+const kpiRps = document.getElementById("kpi-rps");
 const kpiErrors = document.getElementById("kpi-errors");
 const kpiLatency = document.getElementById("kpi-latency");
 
-const reloadButton = document.getElementById("reload-btn");
-
+let k6DurationChart = null;
+let k6ReliabilityChart = null;
+let k6PhasesChart = null;
 let currentK6Type = "smoke";
+
+const chartGridColor = "rgba(48, 54, 61, 0.55)";
+const chartTickColor = "#8b949e";
+const chartFont = { family: "'JetBrains Mono', monospace", size: 11 };
 
 async function loadE2EResults() {
     const response = await fetch("/api/results/e2e-ts");
@@ -81,45 +88,150 @@ async function loadE2EResults() {
     });
 }
 
+function destroyK6Charts() {
+    [k6DurationChart, k6ReliabilityChart, k6PhasesChart].forEach(chart => {
+        if (chart) chart.destroy();
+    });
+    k6DurationChart = null;
+    k6ReliabilityChart = null;
+    k6PhasesChart = null;
+}
+
 async function loadK6Results(type) {
     const response = await fetch(`/api/results/k6/${type}`);
 
     if (response.status === 404) {
-        k6Message.textContent = "No results yet. Run a " + type + " test first.";
+        k6Message.textContent = `No results yet. Run a ${type} test first.`;
+        k6ChartsWrapper.hidden = true;
         kpiRequests.textContent = "-";
+        kpiRps.textContent = "-";
         kpiErrors.textContent = "-";
         kpiLatency.textContent = "-";
-
-        if (k6Chart !== null) {
-            k6Chart.destroy();
-            k6Chart = null;
-        }
+        kpiErrors.className = "kpi-value";
+        kpiLatency.className = "kpi-value";
+        destroyK6Charts();
+        return;
     }
-    else if (response.status === 200) {
-        k6Message.textContent = "";
-        const data = await response.json();
-        const duration = data.metrics.http_req_duration;
 
-        kpiRequests.textContent = data.metrics.http_reqs.count;
-        kpiErrors.textContent = ((data.metrics.http_req_failed.value ?? data.metrics.http_req_failed.rate ?? 0) * 100).toFixed(2) + "%"
-        kpiLatency.textContent = duration["p(95)"].toFixed(2) + " ms"
+    if (!response.ok) return;
 
-        if (k6Chart) {
-            k6Chart.destroy();
+    k6Message.textContent = "";
+    k6ChartsWrapper.hidden = false;
+
+    const data = await response.json();
+    const m = data.metrics;
+    const duration = m.http_req_duration;
+    const totalReqs = m.http_reqs?.count ?? 0;
+    const rps = m.http_reqs?.rate ?? 0;
+    const errorRate = m.http_req_failed?.value ?? m.http_req_failed?.rate ?? 0;
+    const errorPct = errorRate * 100;
+    const p95 = duration?.["p(95)"] ?? 0;
+
+    kpiRequests.textContent = totalReqs.toLocaleString();
+    kpiRps.textContent = `${rps.toFixed(1)} req/s`;
+    kpiErrors.textContent = `${errorPct.toFixed(2)}%`;
+    kpiLatency.textContent = `${p95.toFixed(2)} ms`;
+
+    kpiErrors.className = `kpi-value ${errorPct === 0 ? "kpi-ok" : errorPct < 1 ? "kpi-warn" : "kpi-bad"}`;
+    kpiLatency.className = `kpi-value ${p95 < 200 ? "kpi-accent" : "kpi-warn"}`;
+
+    destroyK6Charts();
+
+    k6DurationChart = new Chart(document.getElementById("k6-chart"), {
+        type: "bar",
+        data: {
+            labels: ["Min", "Avg", "Median (p50)", "p90", "p95", "Max"],
+            datasets: [{
+                label: "Duration (ms)",
+                data: [
+                    duration.min ?? 0,
+                    duration.avg ?? 0,
+                    duration.med ?? 0,
+                    duration["p(90)"] ?? 0,
+                    p95,
+                    duration.max ?? 0
+                ],
+                backgroundColor: "rgba(47, 129, 247, 0.28)",
+                borderColor: "#58a6ff",
+                borderWidth: 2,
+                borderRadius: 6
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+                x: { grid: { display: false }, ticks: { color: chartTickColor, font: chartFont } },
+                y: { beginAtZero: true, grid: { color: chartGridColor }, ticks: { color: chartTickColor, font: chartFont } }
+            }
         }
-        k6Chart = new Chart(document.getElementById("k6-chart"), {
-            type: "bar",
-            data: {
-                labels: ["Avg", "Median", "p90", "p95", "Max"],
-                datasets: [{
-                    label: "Latency (ms)",
-                    data: [duration.avg, duration.med, duration["p(90)"], duration["p(95)"], duration.max],
-                    backgroundColor: "#2f81f7"
-                }]
-            },
-            options: { responsive: true }
-        });
-    }
+    });
+
+    const failedCount = Math.round(totalReqs * errorRate);
+    const okCount = Math.max(0, totalReqs - failedCount);
+
+    k6ReliabilityChart = new Chart(document.getElementById("k6-reliability-chart"), {
+        type: "doughnut",
+        data: {
+            labels: ["Passed (2xx/3xx)", "Failed (4xx/5xx)"],
+            datasets: [{
+                data: [okCount, failedCount],
+                backgroundColor: ["rgba(63, 185, 80, 0.75)", "rgba(248, 81, 73, 0.8)"],
+                borderColor: ["#3fb950", "#f85149"],
+                borderWidth: 2,
+                hoverOffset: 6
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: "66%",
+            plugins: {
+                legend: {
+                    position: "bottom",
+                    labels: { color: "#e6edf3", font: chartFont, padding: 16 }
+                }
+            }
+        }
+    });
+
+    k6PhasesChart = new Chart(document.getElementById("k6-phases-chart"), {
+        type: "bar",
+        data: {
+            labels: ["Waiting (TTFB)", "Receiving", "Sending", "Connecting", "Blocked"],
+            datasets: [{
+                label: "Avg (ms)",
+                data: [
+                    m.http_req_waiting?.avg ?? 0,
+                    m.http_req_receiving?.avg ?? 0,
+                    m.http_req_sending?.avg ?? 0,
+                    m.http_req_connecting?.avg ?? 0,
+                    m.http_req_blocked?.avg ?? 0
+                ],
+                backgroundColor: [
+                    "rgba(88, 166, 255, 0.35)",
+                    "rgba(63, 185, 80, 0.35)",
+                    "rgba(240, 180, 41, 0.35)",
+                    "rgba(163, 113, 247, 0.35)",
+                    "rgba(139, 148, 158, 0.35)"
+                ],
+                borderColor: ["#58a6ff", "#3fb950", "#f0b429", "#a371f7", "#8b949e"],
+                borderWidth: 1.5,
+                borderRadius: 6
+            }]
+        },
+        options: {
+            indexAxis: "y",
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+                x: { beginAtZero: true, grid: { color: chartGridColor }, ticks: { color: chartTickColor, font: chartFont } },
+                y: { grid: { display: false }, ticks: { color: chartTickColor, font: chartFont } }
+            }
+        }
+    });
 }
 
 k6Buttons.forEach(btn => {
