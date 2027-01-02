@@ -221,14 +221,17 @@
         <section id="launch-tests" class="page-section">
             <div class="runner-layout">
                 <aside class="runner-sidebar">
-                    <h2>Bug Injector</h2>
-                    <select id="bug-select">
-                        <option value="none">None</option>
-                        <option value="checkout-500">Checkout 500</option>
-                        <option value="slow-products">Slow loading Products</option>
-                        <option value="empty-products">Empty Products</option>
-                    </select>
-                    <button id="unit-test-button" class="suite-btn" data-suite="unit-tests">Unit & Integration Test</button>
+                    <div class="chaos-box">
+                        <h2>Chaos Bug Injector</h2>
+                        <select id="bug-select">
+                            <option value="none">None (Healthy Store)</option>
+                            <option value="checkout-500">Checkout 500</option>
+                            <option value="slow-products">Slow loading Products</option>
+                            <option value="empty-products">Empty Products</option>
+                        </select>
+                    </div>
+                    <h3 class="sidebar-label">Test Suites</h3>
+                    <button id="unit-test-button" class="suite-btn" data-suite="unit-tests">Unit &amp; Integration Test</button>
                     <button id="e2e-ts-test-button" class="suite-btn" data-suite="e2e-ts">E2E TS Test</button>
                     <button id="e2e-cs-test-button" class="suite-btn" data-suite="e2e-cs">E2E CS Test</button>
                     <button id="smoke-test-button" class="suite-btn" data-suite="smoke">Performance - k6 Smoke Test</button>
@@ -283,12 +286,14 @@
         <section id="cv-and-contact" class="page-section">
             <div class="cv-header">
                 <h1>Jorge Rodríguez Saiz</h1>
-                <h2>Senior Technical QA Engineer | Test Automation & SDET</h2>
-                <h2>Madrid, Spain · Open to Remote</h2>
-                <a href="/assets/Jorge-Rodriguez-Saiz-CV.pdf" download class="cta-btn">Download CV (PDF)</a>
-                <a href="https://linkedin.com/in/jorge-rodriguez-saiz/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                <a href="https://github.com/jorgerodriguezsaizhub/AutomatedTestingEcommerce" target="_blank" rel="noopener noreferrer">GitHub</a>
-                <a href="mailto:jorge.rodriguez.saiz@gmail.com" target="_blank" rel="noopener noreferrer">Email</a>
+                <p class="cv-role">Technical QA Engineer | Test Automation &amp; SDET</p>
+                <p class="cv-location">Madrid, Spain · Open to Remote</p>
+                <div class="cv-links">
+                    <a href="/assets/Jorge-Rodriguez-Saiz-CV.pdf" download class="cta-btn cta-primary">Download CV (PDF)</a>
+                    <a href="https://linkedin.com/in/jorge-rodriguez-saiz/" target="_blank" rel="noopener noreferrer" class="cv-link-btn">LinkedIn</a>
+                    <a href="https://github.com/jorgerodriguezsaizhub/AutomatedTestingEcommerce" target="_blank" rel="noopener noreferrer" class="cv-link-btn">GitHub</a>
+                    <a href="mailto:jorge.rodriguez.saiz@gmail.com" class="cv-link-btn">Email</a>
+                </div>
             </div>
 
             <p>Technical QA Engineer with 5+ years of experience in AAA software environments, combining deep QA methodology with hands-on software development in .NET and C#. Experienced in building internal testing tools, validating complex pipelines, and leading feature quality across international teams. Specialized in full-stack test automation (Playwright in TypeScript & C#, xUnit, k6) and containerized CI/CD infrastructures.</p>
